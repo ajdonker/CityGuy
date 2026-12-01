@@ -10,6 +10,7 @@ We chose it for the following reasons:
 
 - **Easier map interaction:** Compared with a smartwatch, smartphone's larger screen makes it easier for users to explore the map, view nearby locations, zoom in on specific areas, and select the places they want to report. This makes navigation more comfortable and intuitive.
 - **Support for detailed reports:** Reporting an issue often requires more than a simple selection. Users need to write a description, attach a photo, and verify the issue's location. A smartphone provides enough screen space to complete these steps clearly and efficiently.
+
 **Feature transfers:** No features are being transferred from the smartwatch paper prototype.
 
 ## Interactive Prototype
