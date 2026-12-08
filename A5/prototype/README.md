@@ -1,0 +1,271 @@
+# City Guy – High-Fidelity Prototype
+
+**Human-Computer Interaction | Assignment 5**
+
+City Guy is a mobile-first web application designed to help people discover public spaces that match their personal needs and contribute to improving their city through reviews and issue reports.
+
+## 1. Features
+
+- Discover parks, cafés, facilities and activities.
+- Search and filter places according to personal needs.
+- View place details, ratings, reviews and photos.
+- Explore simulated walking directions and arrival screens.
+- Submit reviews with ratings, comments and photos.
+- Report problems in public spaces.
+- Receive rule-based recommendations through the AI Assistant.
+- View personal contributions, report statuses and simulated feedback.
+- Persist user contributions locally and reset the prototype for testing.
+
+## 2. Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| React | User interface |
+| TypeScript | Type-safe application logic |
+| Vite | Development server and production build |
+| Tailwind CSS | Styling and responsive design |
+| React Router | Client-side navigation |
+| Lucide React | Icons |
+| React Context | Shared application state |
+| LocalStorage | Local data persistence |
+
+## 3. Prerequisites
+
+Install the following software before running the application:
+
+- **Node.js 24 LTS** (recommended for the Vite 8 development environment).
+- **npm**, included with Node.js.
+- **Git**, for cloning the repository.
+- A modern browser such as Chrome, Edge, Firefox or Safari.
+- Visual Studio Code (optional).
+
+Downloads: [Node.js](https://nodejs.org/), [Git](https://git-scm.com/downloads), [VS Code](https://code.visualstudio.com/).
+
+Open a terminal (PowerShell on Windows or Terminal on macOS/Linux) and verify the installation:
+
+```sh
+node --version
+npm --version
+git --version
+```
+
+If a command is not recognized, install the corresponding software and reopen the terminal.
+
+## 4. Clone and Install
+
+### Step 1 – Clone the repository
+
+```sh
+git clone https://github.com/ajdonker/CityGuy.git
+cd CityGuy
+```
+
+If the prototype is on a feature branch rather than the default branch, switch to the branch containing Assignment 5 before continuing. Use `git branch -a` to list available branches.
+
+### Step 2 – Enter the prototype directory
+
+```sh
+cd A5/prototype
+```
+
+All npm commands in this guide must be executed in this directory, which contains `package.json`.
+
+If the repository is already cloned, skip Step 1. For example, on Windows:
+
+```powershell
+cd D:\HIC\CityGuy\A5\prototype
+```
+
+### Step 3 – Install dependencies
+
+```sh
+npm install
+```
+
+If a matching `package-lock.json` is committed inside `A5/prototype`, a clean reproducible installation can instead be performed with `npm ci`.
+
+No separate backend, database, API key or environment file is required for the planned prototype architecture.
+
+## 5. Run the Application
+
+Start the development server:
+
+```sh
+npm run dev
+```
+
+Open the Local URL printed in the terminal, normally:
+
+**http://localhost:5173/**
+
+Keep the terminal running while using the application. Changes to source files are normally reflected automatically by Vite.
+
+To stop the server, press `Ctrl+C` in the terminal.
+
+## 6. Run on a Smartphone
+
+### Option A – Mobile browser simulation
+
+1. Open the application in Chrome or Edge.
+2. Open Developer Tools (`F12` on Windows).
+3. Toggle the device toolbar (`Ctrl+Shift+M` on Windows).
+4. Select a smartphone or enter a viewport such as 390 × 844 pixels.
+5. Refresh the page and test the interface.
+
+### Option B – Physical smartphone
+
+1. Connect the computer and smartphone to the same trusted Wi-Fi network.
+2. Stop the existing development server if necessary.
+3. Start Vite with network access:
+
+```sh
+npm run dev -- --host 0.0.0.0
+```
+
+4. Open the Network URL displayed by Vite on the smartphone, for example `http://192.168.1.105:5173/`. Use the actual IP address printed in your terminal.
+5. Keep the computer and server running throughout the session.
+
+If the connection fails, check the network, Windows Firewall and whether the Wi-Fi network blocks communication between devices. Allow access only on trusted private networks. Some browser capabilities, including direct camera and geolocation access, require HTTPS and may be unavailable over a local HTTP connection.
+
+## 7. Using City Guy
+
+### Discover a public place
+
+Open Home, select a category or search for a place, specify personal needs, browse the results and open a suitable place. Use Get Directions to explore the simulated navigation flow.
+
+### Submit a review
+
+Open Contribute, select a place, choose Add Review, provide a rating and comment, optionally attach a photo, and submit. Check Profile > My Contributions > Posts to verify the saved review.
+
+### Report a problem
+
+Open Contribute, select a place, choose Add Report, enter the problem details and provide any requested location or photo information. Submit and check Profile > My Contributions > Reports.
+
+### Use the AI Assistant
+
+Open AI from the bottom navigation and describe your needs, for example:
+
+> I am looking for a quiet park with benches and a drinking fountain.
+
+Review the suggested places and open a recommendation to see more information.
+
+### View contributions and feedback
+
+Open Profile to view personal statistics, filter contributions and inspect simulated report statuses and feedback.
+
+## 8. Data Persistence and Reset
+
+User-generated data is stored in the browser's LocalStorage. Refreshing the page should preserve saved reviews, reports and chat history on the same browser and origin.
+
+Data is not synchronized between devices or browsers. Changing the host or port may also result in a different storage area.
+
+To prepare for a new usability testing session:
+
+1. Save the previous participant's observations and required evidence.
+2. Open Profile > Reset prototype.
+3. Confirm the reset.
+4. Verify that the initial demo data has been restored.
+
+The reset removes prototype data, including newly submitted contributions and saved chat history. Do not reset before collecting required testing evidence.
+
+For debugging, inspect LocalStorage in browser Developer Tools > Application > Local Storage. The application uses the `city-guy:` key prefix. Keys may not appear until data is first saved.
+
+## 9. Build and Check the Application
+
+Run the linter:
+
+```sh
+npm run lint
+```
+
+Create a production build:
+
+```sh
+npm run build
+```
+
+The generated files are placed in `dist/`.
+
+Preview the production build locally:
+
+```sh
+npm run preview
+```
+
+Open the URL printed in the terminal (normally `http://localhost:4173/`). The preview server is for local verification, not production hosting.
+
+When deploying to a static hosting service, use `dist/` as the output directory and configure SPA fallback to `index.html` for React Router routes.
+
+## 10. Project Structure
+
+```text
+CityGuy/
+└── A5/
+    └── prototype/
+        ├── public/          # Static assets and place images
+        ├── src/
+        │   ├── components/  # Reusable UI components
+        │   ├── context/     # Shared application state
+        │   ├── data/        # Mock data
+        │   ├── hooks/       # React hooks
+        │   ├── layouts/     # Mobile layout
+        │   ├── pages/       # Application screens
+        │   ├── services/    # Application and storage logic
+        │   ├── types/       # TypeScript models
+        │   ├── App.tsx      # Application routing
+        │   ├── index.css    # Global styles
+        │   └── main.tsx     # Application entry point
+        ├── index.html
+        ├── package.json
+        ├── package-lock.json
+        ├── README.md
+        ├── tsconfig.json
+        └── vite.config.ts
+```
+
+`node_modules/` and `dist/` are generated locally and should not be committed to Git. The lockfile should be committed alongside `package.json`.
+
+## 11. Troubleshooting
+
+| Problem | Solution |
+| --- | --- |
+| `npm` or `node` not recognized | Install Node.js and reopen the terminal. |
+| `ENOENT` or missing `package.json` | Change to `A5/prototype` before running npm commands. |
+| `Missing script: dev` | Verify that you are using the prototype's `package.json`. |
+| Module not found | Run `npm install` in the prototype directory. |
+| Port 5173 already in use | Use the alternative URL printed by Vite, or stop the other server. |
+| Blank screen | Open the browser Console and check runtime errors; run `npm run build`. |
+| Identifier already declared | Check for duplicated imports or components in the indicated source file. |
+| Images not displayed | Verify the assets exist under `public/images/` and filenames match the mock data. |
+| Data not visible after refresh | Verify the same browser, host and port are being used and check LocalStorage. |
+| Smartphone cannot connect | Check Wi-Fi, firewall, actual Network URL and Vite's `--host` option. |
+
+To reinstall dependencies when necessary, stop Vite and run the following from the prototype directory.
+
+Windows PowerShell:
+
+```powershell
+Remove-Item -Recurse -Force node_modules
+npm install
+```
+
+macOS/Linux:
+
+```sh
+rm -rf node_modules
+npm install
+```
+
+Do not delete the lockfile as a routine troubleshooting step.
+
+## 12. Prototype Scope and Limitations
+
+This application is an academic high-fidelity prototype, not a production city service. Place data, navigation, AI recommendations, report processing and authority feedback are simulated. The prototype uses a demo user rather than a production authentication system. User data is stored locally, and reports are not sent to real public authorities. Do not rely on the prototype for actual navigation, accessibility verification or emergency reporting.
+
+## 13. Usability Testing
+
+Before testing with participants, verify the main task flows, mobile layout, form validation, persistence and reset behavior. Use the same initial prototype state for each participant and follow the Assignment 5 usability testing protocol. Keep signed consent forms and identifiable participant information private according to the agreed submission procedure.
+
+---
+
+Developed as part of the Human-Computer Interaction course at the University of Bologna.

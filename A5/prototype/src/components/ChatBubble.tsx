@@ -1,0 +1,77 @@
+import { Bot, UserRound } from "lucide-react";
+
+import { useNavigate } from "react-router-dom";
+
+import type { ChatMessage } from "../types";
+
+import PlaceCard from "./PlaceCard";
+
+import { getPlaceById } from "../services/placeService";
+
+interface ChatBubbleProps {
+  message: ChatMessage;
+}
+
+export default function ChatBubble({ message }: ChatBubbleProps) {
+  const navigate = useNavigate();
+
+  const isUser = message.role === "user";
+
+  const recommendedPlaces = (message.recommendedPlaceIds ?? [])
+    .map(getPlaceById)
+    .filter((place) => place !== undefined);
+
+  return (
+    <article
+      aria-label={isUser ? "Your message" : "Assistant message"}
+      className={`
+        flex items-start gap-2
+        ${isUser ? "flex-row-reverse" : ""}
+      `}
+    >
+      <div
+        className={`
+          flex size-9 shrink-0 items-center
+          justify-center rounded-full
+          ${isUser ? "bg-gray-100 text-muted" : "bg-green-100 text-primary"}
+        `}
+      >
+        {isUser ? <UserRound size={19} /> : <Bot size={20} />}
+      </div>
+
+      <div
+        className={`
+          min-w-0 max-w-[85%] space-y-3
+          ${isUser ? "items-end" : ""}
+        `}
+      >
+        <div
+          className={`
+            whitespace-pre-wrap break-words
+            rounded-2xl px-4 py-3
+            text-sm leading-relaxed
+            ${
+              isUser
+                ? "rounded-tr-sm bg-primary text-white"
+                : "rounded-tl-sm bg-gray-100 text-text-main"
+            }
+          `}
+        >
+          {message.content}
+        </div>
+
+        {recommendedPlaces.length > 0 && (
+          <div className="space-y-3">
+            {recommendedPlaces.map((place) => (
+              <PlaceCard
+                key={place.id}
+                place={place}
+                onClick={() => navigate(`/places/${place.id}`)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
