@@ -83,7 +83,7 @@ export default function SortDropdown({ value, onChange }: SortDropdownProps) {
           }
         }}
         className="inline-flex min-h-11 min-w-44 items-center justify-between
-        gap-3 rounded-lg border border-border bg-white px-3 text-sm"
+        gap-3 rounded-lg border border-border bg-surface px-3 text-sm"
       >
         {options[selectedIndex].label}
         <ChevronDown size={18} aria-hidden="true" />
@@ -96,7 +96,7 @@ export default function SortDropdown({ value, onChange }: SortDropdownProps) {
           aria-label="Sort places"
           onKeyDown={handleOptionKeyDown}
           className="absolute right-0 top-full z-20 mt-2 w-full min-w-44
-          rounded-lg border border-border bg-white p-1 shadow-lg"
+          rounded-lg border border-border bg-surface p-1 shadow-lg"
         >
           {options.map((option, index) => (
             <button

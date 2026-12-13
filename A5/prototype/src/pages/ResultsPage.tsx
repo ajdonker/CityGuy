@@ -65,7 +65,7 @@ export default function ResultsPage() {
 
       <div className="space-y-5 p-5">
         <section>
-          <h2 aria-live="polite" className="text-xl font-bold">
+          <h2 aria-live="polite" className="text-xl font-semibold">
             {results.length} places found
           </h2>
 
@@ -134,12 +134,11 @@ export default function ResultsPage() {
         ) : (
           <section
             className="flex flex-col
-          items-center rounded-2xl bg-gray-50
-          px-5 py-12 text-center"
+          items-center px-3 py-10 text-center"
           >
-            <SearchX size={48} className="mb-4 text-muted" />
+            <SearchX size={32} className="mb-4 text-muted" />
 
-            <h3 className="font-bold">No matching places</h3>
+            <h3 className="font-semibold">No matching places</h3>
 
             <p className="mt-2 text-sm text-muted">
               Try changing your search or preferences.

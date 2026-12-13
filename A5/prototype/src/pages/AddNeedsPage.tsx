@@ -71,7 +71,7 @@ export default function AddNeedsPage() {
 
       <div className="space-y-6 p-5">
         <section>
-          <h2 className="text-xl font-bold">What are you looking for?</h2>
+          <h2 className="text-xl font-semibold">What are you looking for?</h2>
 
           <p className="mt-2 text-sm text-muted">
             Tell us what makes a place suitable for you.
@@ -92,7 +92,7 @@ export default function AddNeedsPage() {
             }}
             placeholder="I want a quiet place with benches and drinking water..."
             rows={5}
-            className="w-full resize-none rounded-xl
+            className="w-full resize-none rounded-lg
             border border-border p-4 text-sm"
           />
 
@@ -129,8 +129,7 @@ export default function AddNeedsPage() {
         </section>
 
         <section
-          className="rounded-xl
-        bg-background p-4"
+          className="border-y border-border py-3"
         >
           <p className="text-sm font-medium text-primary">
             {selected.length} needs selected

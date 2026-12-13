@@ -11,6 +11,7 @@ import Button from "../components/Button";
 import StarRating from "../components/StarRating";
 import FeatureChip from "../components/FeatureChip";
 import PlaceImage from "../components/PlaceImage";
+import PhotoGallery from "../components/PhotoGallery";
 import ReviewCard from "../components/ReviewCard";
 import MapView from "../components/MapView";
 
@@ -21,7 +22,7 @@ import {
   getPlaceById,
   getPlaceReviews,
   getPlaceRating,
-  getPlacePhotos,
+  getPlaceGalleryPhotos,
 } from "../services/placeService";
 
 type Tab = "about" | "reviews" | "photos";
@@ -63,7 +64,7 @@ export default function PlaceDetailsPage() {
 
   const rating = getPlaceRating(place, data.reviews);
 
-  const photos = getPlacePhotos(data.reviews, place.id, data.reports);
+  const photos = getPlaceGalleryPhotos(place, data.reviews, data.reports);
 
   return (
     <MobileLayout>
@@ -74,7 +75,7 @@ export default function PlaceDetailsPage() {
       <div className="space-y-5 p-5">
         {/* Place summary */}
         <section>
-          <h2 className="text-2xl font-bold">{place.name}</h2>
+          <h2 className="break-words text-2xl font-semibold">{place.name}</h2>
 
           <div
             className="mt-2 flex flex-wrap
@@ -184,18 +185,16 @@ export default function PlaceDetailsPage() {
           {activeTab === "reviews" && (
             <section className="space-y-4">
               <div
-                className="rounded-2xl
-              bg-background p-5 text-center"
+                className="border-y border-border py-5 text-center"
               >
                 <p
-                  className="text-4xl font-bold
-                text-primary"
+                  className="text-3xl font-semibold text-text-main"
                 >
                   {rating.toFixed(1)}
                 </p>
 
                 <div className="mt-2 flex justify-center">
-                  <StarRating rating={rating} showValue={false} size={24} />
+                  <StarRating rating={rating} showValue={false} size={20} />
                 </div>
 
                 <p className="mt-2 text-sm text-muted">
@@ -232,37 +231,7 @@ export default function PlaceDetailsPage() {
           {/* Photos tab */}
           {activeTab === "photos" && (
             <section className="space-y-4">
-              <h3 className="font-semibold">Place photos</h3>
-
-              <PlaceImage place={place} photos={[]} className="h-48 w-full rounded-xl" />
-
-              <h3 className="font-semibold">Community photos</h3>
-
-              {photos.length > 0 ? (
-                <div className="grid grid-cols-2 gap-3">
-                  {photos.map((photo, index) => (
-                    <img
-                      key={index}
-                      src={photo}
-                      alt={`Community photo ${index + 1}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-32 w-full
-                      rounded-xl object-cover"
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div
-                  className="flex flex-col
-                items-center rounded-xl
-                bg-gray-50 p-6 text-center"
-                >
-                  <Camera size={36} className="mb-3 text-muted" />
-
-                  <p className="text-sm text-muted">No community photos yet.</p>
-                </div>
-              )}
+              <PhotoGallery key={place.id} placeName={place.name} photos={photos} />
 
               <Button
                 fullWidth

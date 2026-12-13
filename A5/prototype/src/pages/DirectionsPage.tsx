@@ -61,11 +61,10 @@ export default function DirectionsPage() {
       <div className="space-y-5 p-5">
         {/* Origin and destination */}
         <section
-          className="space-y-3 rounded-2xl
-        border border-border p-4"
+          className="space-y-3 border-b border-border pb-4"
         >
           <div className="flex items-center gap-3">
-            <CircleDot size={22} className="shrink-0 text-blue-600" />
+            <CircleDot size={22} className="shrink-0 text-primary" />
 
             <div className="flex-1">
               <p className="text-xs text-muted">From</p>
@@ -76,7 +75,7 @@ export default function DirectionsPage() {
 
           <div
             className="ml-2.5 h-5
-          border-l-2 border-dashed border-gray-300"
+          border-l-2 border-dashed border-border"
           />
 
           <div className="flex items-center gap-3">
@@ -95,22 +94,21 @@ export default function DirectionsPage() {
 
         {/* Travel information */}
         <section
-          className="rounded-2xl
-        bg-background p-5"
+          className="border-y border-border py-4"
         >
           <div className="flex items-center gap-4">
             <div
-              className="flex size-12
+              className="flex size-10 shrink-0
             items-center justify-center
-            rounded-xl bg-green-100 text-primary"
+            text-success"
             >
-              <Footprints size={26} />
+              <Footprints size={22} />
             </div>
 
             <div className="flex-1">
               <p
-                className="text-2xl font-bold
-              text-primary"
+                className="text-2xl font-semibold
+              text-success"
               >
                 {remainingTime} min
               </p>
@@ -136,7 +134,7 @@ export default function DirectionsPage() {
           <section className="space-y-3">
             <div
               role="status"
-              className="rounded-xl bg-green-100
+              className="rounded-lg bg-primary-soft
               p-3 text-center text-sm
               font-medium text-primary"
             >

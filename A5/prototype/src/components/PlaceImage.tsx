@@ -42,7 +42,7 @@ export default function PlaceImage({
         className={`
           flex flex-col items-center
           justify-center gap-3
-          bg-green-100 text-primary
+          bg-background text-muted
           ${className}
         `}
       >

@@ -27,9 +27,7 @@ export default function ContributionCard({
 
   return (
     <article
-      className="space-y-4 rounded-2xl
-      border border-border bg-white p-4
-      shadow-sm"
+      className="space-y-4 border-b border-border bg-surface py-5"
     >
       {/* Contribution type */}
       <div
@@ -40,7 +38,7 @@ export default function ContributionCard({
           <span
             className="flex items-center
           gap-2 text-sm font-medium
-          text-amber-700"
+          text-muted"
           >
             <Star size={18} />
             Post
@@ -80,7 +78,7 @@ export default function ContributionCard({
         </section>
       ) : (
         <section className="space-y-3">
-          <h3 className="break-words font-bold">{contribution.item.title}</h3>
+          <h3 className="break-words font-semibold">{contribution.item.title}</h3>
 
           <p
             className="whitespace-pre-wrap
@@ -103,7 +101,7 @@ export default function ContributionCard({
               src={photo}
               alt={`Contribution photo ${index + 1}`}
               loading="lazy"
-              className={`w-full rounded-xl object-cover
+              className={`w-full rounded-lg object-cover
               ${item.photos.length === 1 ? "h-44" : "aspect-square"}`}
             />
           ))}
@@ -120,23 +118,23 @@ export default function ContributionCard({
           }
         }}
         className="flex min-h-12 w-full
-        items-center gap-2 rounded-xl
-        bg-background p-3 text-left
+        items-center gap-3 border-t border-border
+        pt-3 text-left
         disabled:opacity-50"
       >
         {place ? (
           <PlaceImage
             place={place}
             photos={item.photos}
-            className="size-16 shrink-0 rounded-lg"
+            className="size-14 shrink-0 rounded-lg"
           />
         ) : (
           <MapPin size={18} className="shrink-0 text-primary" />
         )}
 
         <span
-          className="flex-1
-        text-sm font-medium text-primary"
+          className="min-w-0 flex-1 break-words
+        text-sm font-medium text-text-main"
         >
           {place?.name ?? "Unknown place"}
         </span>

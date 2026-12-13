@@ -24,24 +24,10 @@ const currentLocation: [number, number] = [44.1375, 12.2395];
 
 const placeIcon = L.divIcon({
   className: "city-guy-map-marker",
-  html: `
-    <div style="
-      width: 30px;
-      height: 30px;
-      background: #166534;
-      border: 3px solid white;
-      border-radius: 50%;
-      box-shadow: 0 2px 6px #0005;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 15px;
-    ">●</div>
-  `,
-  iconSize: [30, 30],
-  iconAnchor: [15, 15],
-  popupAnchor: [0, -15],
+  html: "",
+  iconSize: [26, 26],
+  iconAnchor: [13, 13],
+  popupAnchor: [0, -13],
 });
 
 function FitMapBounds({ places }: { places: Place[] }) {
@@ -72,7 +58,7 @@ export default function MapView({
 }: MapViewProps) {
   return (
     <div
-      className="relative z-0 overflow-hidden rounded-2xl"
+      className="relative z-0 overflow-hidden rounded-lg border border-border"
       style={{ height }}
     >
       <MapContainer
@@ -97,7 +83,7 @@ export default function MapView({
           pathOptions={{
             color: "#ffffff",
             weight: 3,
-            fillColor: "#2563eb",
+            fillColor: "#185abc",
             fillOpacity: 1,
           }}
         >
@@ -121,8 +107,8 @@ export default function MapView({
                 {onPlaceSelect && (
                   <button
                     type="button"
-                    className="rounded-lg bg-primary
-                    px-3 py-2 text-white"
+                    className="min-h-11 rounded-lg bg-primary
+                    px-3 py-2 font-medium text-white hover:bg-primary-hover"
                     onClick={() => onPlaceSelect(place)}
                   >
                     View details

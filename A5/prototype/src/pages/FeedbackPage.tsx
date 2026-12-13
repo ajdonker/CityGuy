@@ -32,7 +32,7 @@ export default function FeedbackPage() {
 
       <div className="space-y-5 p-5">
         <section>
-          <h2 className="text-xl font-bold">Report updates</h2>
+          <h2 className="text-xl font-semibold">Report updates</h2>
 
           <p className="mt-2 text-sm text-muted">
             Stay informed about the problems you have reported.
@@ -41,9 +41,9 @@ export default function FeedbackPage() {
 
         <div
           className="flex items-center
-        gap-3 rounded-2xl bg-background p-4"
+        gap-3 border-y border-border py-3"
         >
-          <MessageSquare size={26} className="text-primary" />
+          <MessageSquare size={20} className="text-muted" />
 
           <div>
             <p
@@ -59,7 +59,7 @@ export default function FeedbackPage() {
         </div>
 
         {feedbackItems.length > 0 ? (
-          <section className="space-y-4">
+          <section>
             {feedbackItems.map((feedback) => {
               const report = data.reports.find(
                 (item) => item.id === feedback.reportId,
@@ -70,9 +70,8 @@ export default function FeedbackPage() {
               return (
                 <article
                   key={feedback.id}
-                  className="space-y-4
-                  rounded-2xl border
-                  border-border bg-white p-4"
+                  className="space-y-4 border-b
+                  border-border bg-surface py-5"
                 >
                   <div
                     className="flex
@@ -82,7 +81,7 @@ export default function FeedbackPage() {
                       className="flex size-11
                     shrink-0 items-center
                     justify-center rounded-full
-                    bg-green-100 text-primary"
+                    bg-background text-muted"
                     >
                       <MessageSquare size={22} />
                     </div>
@@ -109,7 +108,7 @@ export default function FeedbackPage() {
 
                   <div
                     className="space-y-2
-                  rounded-xl bg-gray-50 p-3"
+                  border-l-2 border-border pl-3"
                   >
                     <p
                       className="text-xs
@@ -139,8 +138,8 @@ export default function FeedbackPage() {
                       onClick={() => navigate(`/places/${place.id}`)}
                       className="flex min-h-12
                       w-full items-center gap-2
-                      rounded-xl bg-background
-                      p-3 text-left text-primary"
+                      border-t border-border
+                      pt-3 text-left text-primary"
                     >
                       <MapPin size={18} />
 
@@ -161,10 +160,10 @@ export default function FeedbackPage() {
         ) : (
           <section
             className="flex flex-col
-          items-center gap-4 rounded-2xl
-          bg-gray-50 p-8 text-center"
+          items-center gap-3
+          px-3 py-10 text-center"
           >
-            <MessageSquare size={44} className="text-muted" />
+            <MessageSquare size={32} className="text-muted" />
 
             <h3 className="font-semibold">No feedback yet</h3>
 

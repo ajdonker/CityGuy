@@ -92,14 +92,13 @@ export default function ProfilePage() {
       <div className="space-y-6 p-5">
         {/* User information */}
         <section
-          className="flex flex-col
-        items-center py-5 text-center"
+          className="flex items-center gap-4 py-2"
         >
           <div
-            className="mb-4 flex size-24
+            className="flex size-16 shrink-0
           items-center justify-center
           overflow-hidden rounded-full
-          bg-green-100 text-primary"
+          bg-background text-muted"
           >
             {data.user.avatar ? (
               <img
@@ -108,19 +107,21 @@ export default function ProfilePage() {
                 className="size-full object-cover"
               />
             ) : (
-              <UserRound size={48} />
+              <UserRound size={30} />
             )}
           </div>
 
-          <h2 className="text-2xl font-bold">{data.user.name}</h2>
+          <div className="min-w-0">
+            <h2 className="break-words text-xl font-semibold">{data.user.name}</h2>
 
-          <p className="mt-1 text-sm text-muted">City Guy community member</p>
+            <p className="mt-1 text-sm text-muted">City Guy community member</p>
+          </div>
         </section>
 
         {/* Dynamic statistics */}
         <section
           aria-label="Profile statistics"
-          className="grid grid-cols-3 gap-3"
+          className="grid grid-cols-3 divide-x divide-border border-y border-border py-3"
         >
           {statItems.map((stat) => {
             const Icon = stat.icon;
@@ -130,24 +131,22 @@ export default function ProfilePage() {
                 key={stat.label}
                 type="button"
                 onClick={() => navigate(stat.path)}
-                className="flex min-h-28
+                className="flex min-h-22 min-w-0
                 flex-col items-center
-                justify-center gap-2
-                rounded-2xl bg-background
-                p-2 text-primary"
+                justify-center gap-1
+                p-2 text-text-main hover:bg-background"
               >
-                <Icon size={21} />
+                <Icon size={18} className="text-muted" />
 
                 <span
-                  className="text-2xl
-                font-bold"
+                  className="text-xl
+                font-semibold"
                 >
                   {stat.value}
                 </span>
 
                 <span
-                  className="text-xs
-                font-medium"
+                  className="text-xs text-muted"
                 >
                   {stat.label}
                 </span>
@@ -162,8 +161,7 @@ export default function ProfilePage() {
 
           <div
             className="divide-y
-          divide-border rounded-2xl
-          border border-border"
+          divide-border"
           >
             {menuItems.map((menu) => {
               const Icon = menu.icon;
@@ -175,15 +173,14 @@ export default function ProfilePage() {
                   onClick={() => navigate(menu.path)}
                   className="flex w-full
                   items-center gap-3
-                  p-4 text-left"
+                  py-4 text-left hover:bg-background"
                 >
                   <div
-                    className="flex size-11
+                    className="flex size-9
                   shrink-0 items-center
-                  justify-center rounded-xl
-                  bg-background text-primary"
+                  justify-center text-muted"
                   >
-                    <Icon size={22} />
+                    <Icon size={20} />
                   </div>
 
                   <div className="min-w-0 flex-1">
@@ -220,9 +217,8 @@ export default function ProfilePage() {
               setShowResetDialog(true);
             }}
             className="flex w-full
-            items-center gap-3 rounded-xl
-            border border-red-200
-            p-4 text-left text-danger"
+            items-center gap-3 border-y border-border
+            py-4 text-left text-danger hover:bg-danger-soft"
           >
             <RotateCcw size={22} className="shrink-0" />
 
@@ -249,10 +245,10 @@ export default function ProfilePage() {
             aria-modal="true"
             aria-labelledby="reset-prototype-title"
             className="w-full max-w-sm
-            space-y-4 rounded-2xl
-            bg-white p-6 shadow-xl"
+            space-y-4 rounded-lg
+            bg-surface p-6 shadow-xl"
           >
-            <h2 id="reset-prototype-title" className="text-lg font-bold">
+            <h2 id="reset-prototype-title" className="text-lg font-semibold">
               Reset prototype?
             </h2>
 
@@ -277,7 +273,7 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={() => setShowResetDialog(false)}
-                className="min-h-12 rounded-xl
+                className="min-h-12 rounded-lg
                 border border-border
                 font-medium"
               >
@@ -287,7 +283,7 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="min-h-12 rounded-xl
+                className="min-h-12 rounded-lg
                 bg-danger font-medium
                 text-white"
               >

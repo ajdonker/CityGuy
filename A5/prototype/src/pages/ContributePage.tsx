@@ -36,7 +36,7 @@ export default function ContributePage() {
 
       <div className="space-y-6 p-5">
         <section>
-          <h2 className="text-2xl font-bold">Improve your city</h2>
+          <h2 className="text-xl font-semibold">Improve your city</h2>
 
           <p className="mt-2 text-sm text-muted">
             Share your experience or report a problem to help the community.
@@ -47,8 +47,8 @@ export default function ContributePage() {
           <h3 className="font-semibold">1. Choose a place</h3>
 
           <div
-            className="flex min-h-12 items-center
-          gap-3 rounded-xl border border-border px-4"
+            className="search-field flex min-h-12 items-center
+          gap-3 rounded-lg border border-border bg-background px-4 transition-colors"
           >
             <Search size={20} className="text-muted" />
 
@@ -80,12 +80,12 @@ export default function ContributePage() {
                   onClick={() => setSelectedPlaceId(place.id)}
                   className={`
                     flex w-full items-center
-                    gap-3 rounded-xl border
+                    gap-3 rounded-lg border
                     p-3 text-left
                     ${
                       selected
-                        ? "border-primary bg-background"
-                        : "border-border bg-white"
+                        ? "border-primary bg-primary-soft"
+                        : "border-border bg-surface hover:bg-background"
                     }
                   `}
                 >
@@ -146,19 +146,19 @@ export default function ContributePage() {
               }
             }}
             className="flex w-full items-center
-            gap-4 rounded-2xl border
-            border-border p-4 text-left
+            gap-3 border-b
+            border-border py-4 text-left
+            hover:bg-background disabled:cursor-not-allowed
             disabled:opacity-50"
           >
             <div
-              className="flex size-12 shrink-0
-            items-center justify-center rounded-xl
-            bg-amber-100 text-amber-700"
+              className="flex size-10 shrink-0
+            items-center justify-center text-warning"
             >
-              <Star size={26} />
+              <Star size={22} />
             </div>
 
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <p className="font-semibold">Add Review</p>
 
               <p className="mt-1 text-xs text-muted">
@@ -178,19 +178,19 @@ export default function ContributePage() {
               }
             }}
             className="flex w-full items-center
-            gap-4 rounded-2xl border
-            border-border p-4 text-left
+            gap-3 border-b
+            border-border py-4 text-left
+            hover:bg-background disabled:cursor-not-allowed
             disabled:opacity-50"
           >
             <div
-              className="flex size-12 shrink-0
-            items-center justify-center rounded-xl
-            bg-red-100 text-red-700"
+              className="flex size-10 shrink-0
+            items-center justify-center text-danger"
             >
-              <Flag size={26} />
+              <Flag size={22} />
             </div>
 
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <p className="font-semibold">Report a Problem</p>
 
               <p className="mt-1 text-xs text-muted">

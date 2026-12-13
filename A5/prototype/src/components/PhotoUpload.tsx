@@ -116,7 +116,7 @@ export default function PhotoUpload({
                 src={photo}
                 alt={`Selected photo ${index + 1}`}
                 className="aspect-square w-full
-                rounded-xl object-cover"
+                rounded-lg object-cover"
               />
 
               <button
@@ -144,12 +144,12 @@ export default function PhotoUpload({
             setSource("camera");
             cameraRef.current?.click();
           }}
-          className={`flex min-h-24 flex-col
-          items-center justify-center gap-2
-          rounded-xl border text-primary disabled:opacity-50
-          ${source === "camera" ? "border-primary bg-background" : "border-border bg-white"}`}
+          className={`flex min-h-12 min-w-0
+          items-center justify-center gap-2 px-2 py-2.5
+          rounded-lg border text-primary transition-colors disabled:opacity-50
+          ${source === "camera" ? "border-primary bg-primary-soft" : "border-border bg-surface hover:bg-background"}`}
         >
-          <Camera size={28} />
+          <Camera size={20} className="shrink-0" />
 
           <span className="text-xs font-medium">Take a photo</span>
         </button>
@@ -162,12 +162,12 @@ export default function PhotoUpload({
             setSource("gallery");
             galleryRef.current?.click();
           }}
-          className={`flex min-h-24 flex-col
-          items-center justify-center gap-2
-          rounded-xl border text-primary disabled:opacity-50
-          ${source === "gallery" ? "border-primary bg-background" : "border-border bg-white"}`}
+          className={`flex min-h-12 min-w-0
+          items-center justify-center gap-2 px-2 py-2.5
+          rounded-lg border text-primary transition-colors disabled:opacity-50
+          ${source === "gallery" ? "border-primary bg-primary-soft" : "border-border bg-surface hover:bg-background"}`}
         >
-          <ImagePlus size={28} />
+          <ImagePlus size={20} className="shrink-0" />
 
           <span className="text-xs font-medium">Choose photos</span>
         </button>

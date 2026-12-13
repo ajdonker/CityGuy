@@ -45,8 +45,8 @@ export default function FindPlacePage() {
 
       <div className="space-y-4 p-5">
         <div
-          className="flex min-h-12 items-center
-        gap-3 rounded-xl border border-border px-4"
+          className="search-field flex min-h-12 items-center
+        gap-3 rounded-lg border border-border bg-background px-4 transition-colors"
         >
           <Search size={20} className="text-muted" />
 
@@ -67,8 +67,8 @@ export default function FindPlacePage() {
           justify-between"
           >
             <span
-              className="rounded-full bg-green-100
-            px-3 py-2 text-sm capitalize text-primary"
+              className="rounded border border-border bg-background
+            px-2.5 py-1.5 text-sm capitalize text-text-main"
             >
               {category}
             </span>

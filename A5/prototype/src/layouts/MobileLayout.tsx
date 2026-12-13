@@ -19,7 +19,7 @@ export default function MobileLayout({
         relative mx-auto flex h-dvh
         w-full max-w-[430px]
         flex-col overflow-hidden
-        bg-surface shadow-xl
+        bg-surface ring-1 ring-border
       "
     >
       <main
@@ -39,7 +39,7 @@ export default function MobileLayout({
           className="
             z-[1000] shrink-0
             border-t border-border
-            bg-white
+            bg-surface
             pb-[env(safe-area-inset-bottom)]
           "
         >

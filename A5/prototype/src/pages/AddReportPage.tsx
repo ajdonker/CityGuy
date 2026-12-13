@@ -131,19 +131,19 @@ export default function AddReportPage() {
       <form noValidate onSubmit={handleSubmit} className="space-y-6 p-5">
         <section
           className="flex items-center
-        gap-4 rounded-2xl bg-background p-4"
+        gap-3 border-b border-border pb-5"
         >
-          <PlaceImage place={place} className="size-16 shrink-0 rounded-xl" />
+          <PlaceImage place={place} className="size-16 shrink-0 rounded-lg" />
 
-          <div>
+          <div className="min-w-0">
             <p className="text-xs text-muted">Reporting at</p>
 
-            <h2 className="font-bold">{place.name}</h2>
+            <h2 className="break-words font-semibold">{place.name}</h2>
           </div>
         </section>
 
         <section className="space-y-2">
-          <label htmlFor="report-title" className="font-semibold">
+          <label htmlFor="report-title" className="text-sm font-medium">
             Problem title
           </label>
 
@@ -159,7 +159,7 @@ export default function AddReportPage() {
             required
             aria-invalid={validationAttempted && Boolean(titleError)}
             aria-describedby={validationAttempted && titleError ? "report-title-error" : undefined}
-            className="min-h-12 w-full rounded-xl
+            className="min-h-12 w-full rounded-lg
             border border-border px-4 text-sm"
           />
 
@@ -173,7 +173,7 @@ export default function AddReportPage() {
         </section>
 
         <section className="space-y-2">
-          <label htmlFor="report-description" className="font-semibold">
+          <label htmlFor="report-description" className="text-sm font-medium">
             Describe the problem
           </label>
 
@@ -189,7 +189,7 @@ export default function AddReportPage() {
             required
             aria-invalid={validationAttempted && Boolean(descriptionError)}
             aria-describedby={validationAttempted && descriptionError ? "report-description-error" : undefined}
-            className="w-full resize-none rounded-xl
+            className="w-full resize-none rounded-lg
             border border-border p-4 text-sm"
           />
 
@@ -218,11 +218,10 @@ export default function AddReportPage() {
           <h3 className="font-semibold">Problem location</h3>
 
           <div
-            className="rounded-xl
-          border border-border p-4"
+            className="border-y border-border py-3"
           >
             <div className="flex items-center gap-3">
-              <MapPin size={24} className="shrink-0 text-primary" />
+              <MapPin size={20} className="shrink-0 text-muted" />
 
               <div className="flex-1">
                 <p className="text-sm font-semibold">{place.name}</p>
@@ -231,7 +230,7 @@ export default function AddReportPage() {
               </div>
 
               {locationConfirmed && (
-                <CheckCircle2 size={22} className="text-primary" />
+                <CheckCircle2 size={20} className="shrink-0 text-success" />
               )}
             </div>
 
@@ -249,15 +248,14 @@ export default function AddReportPage() {
 
           <label
             className="flex min-h-12
-          items-center gap-3 rounded-xl
-          bg-background p-3"
+          items-start gap-3 py-3"
           >
             <input
               type="checkbox"
               ref={locationRef}
               checked={locationConfirmed}
               onChange={(event) => setLocationConfirmed(event.target.checked)}
-              className="size-5 accent-primary"
+              className="mt-0.5 size-5 shrink-0 accent-primary"
               aria-invalid={validationAttempted && !locationConfirmed}
               aria-describedby={validationAttempted && !locationConfirmed ? "report-location-error" : undefined}
             />

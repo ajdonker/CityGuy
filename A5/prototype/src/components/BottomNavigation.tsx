@@ -30,7 +30,7 @@ export default function BottomNavigation() {
     <nav
       aria-label="Main navigation"
       className="grid w-full grid-cols-4
-      bg-white px-2 py-2"
+      bg-surface px-2 py-1"
     >
       {navigationItems.map((item) => {
         const Icon = item.icon;
@@ -44,18 +44,20 @@ export default function BottomNavigation() {
               flex min-h-14 min-w-0
               flex-col items-center
               justify-center gap-1
-              rounded-xl px-1 py-2
+              px-1 py-2
               transition-colors
               ${
                 isActive
-                  ? "bg-green-50 text-primary"
-                  : "text-muted hover:bg-gray-50"
+                  ? "text-primary"
+                  : "text-muted hover:text-text-main"
               }
             `}
           >
             {({ isActive }) => (
               <>
-                <Icon size={23} strokeWidth={isActive ? 2.5 : 1.8} />
+                <span className={`flex h-7 w-11 items-center justify-center rounded-lg ${isActive ? "bg-primary-soft" : ""}`}>
+                  <Icon size={21} strokeWidth={isActive ? 2 : 1.8} />
+                </span>
 
                 <span
                   className={`

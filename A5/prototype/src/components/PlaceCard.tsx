@@ -35,17 +35,17 @@ export default function PlaceCard({
     <button
       type="button"
       onClick={onClick}
-      className="w-full rounded-2xl border
-      border-border bg-white p-4 text-left
-      transition-colors hover:border-primary"
+      className="w-full rounded-lg border
+      border-border bg-surface p-3 text-left
+      transition-colors hover:border-primary hover:bg-background"
     >
       <div className="flex items-start gap-3">
-        <PlaceImage place={place} className="size-20 shrink-0 rounded-xl" />
+        <PlaceImage place={place} className="size-22 shrink-0 rounded-lg" />
 
         <div className="min-w-0 flex-1">
-          <h3 className="font-bold">{place.name}</h3>
+          <h3 className="break-words text-base font-semibold">{place.name}</h3>
 
-          <div className="mt-1">
+          <div className="mt-1.5">
             <StarRating rating={rating} size={14} />
           </div>
 
@@ -79,8 +79,8 @@ export default function PlaceCard({
           </div>
 
           <div
-            className="h-2 overflow-hidden
-          rounded-full bg-gray-100"
+          className="h-1 overflow-hidden
+          rounded-full bg-background"
           >
             <div
               className="h-full rounded-full bg-primary"

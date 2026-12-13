@@ -10,19 +10,19 @@ const statusConfig = {
   submitted: {
     label: "Submitted",
     icon: Clock3,
-    className: "bg-blue-100 text-blue-800",
+    className: "bg-primary-soft text-primary",
   },
 
   "in-progress": {
     label: "In progress",
     icon: LoaderCircle,
-    className: "bg-amber-100 text-amber-800",
+    className: "bg-warning-soft text-warning",
   },
 
   resolved: {
     label: "Resolved",
     icon: CheckCircle2,
-    className: "bg-green-100 text-green-800",
+    className: "bg-success-soft text-success",
   },
 };
 
@@ -35,7 +35,7 @@ export default function StatusBadge({ status }: StatusBadgeProps) {
     <span
       className={`
         inline-flex items-center gap-1.5
-        rounded-full px-3 py-1
+        rounded px-2 py-1
         text-xs font-medium
         ${config.className}
       `}

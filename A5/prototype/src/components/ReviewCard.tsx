@@ -17,14 +17,13 @@ export default function ReviewCard({ review }: ReviewCardProps) {
 
   return (
     <article
-      className="rounded-2xl border
-    border-border bg-white p-4"
+      className="border-b border-border bg-surface py-4"
     >
       <div className="flex items-center gap-3">
         <div
           className="flex size-11 shrink-0
         items-center justify-center rounded-full
-        bg-green-100 text-primary"
+        bg-background text-muted"
         >
           <UserRound size={22} />
         </div>
@@ -56,7 +55,7 @@ export default function ReviewCard({ review }: ReviewCardProps) {
               alt={`Review photo ${index + 1}`}
               loading="lazy"
               decoding="async"
-              className={`w-full rounded-xl object-cover
+              className={`w-full rounded-lg object-cover
               ${review.photos.length === 1 ? "h-44" : "h-28"}`}
             />
           ))}

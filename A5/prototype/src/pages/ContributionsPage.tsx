@@ -69,7 +69,7 @@ export default function ContributionsPage() {
 
       <div className="space-y-5 p-5">
         <section>
-          <h2 className="text-xl font-bold">Your contributions</h2>
+          <h2 className="text-xl font-semibold">Your contributions</h2>
 
           <p className="mt-2 text-sm text-muted">
             View the reviews and reports you have shared with the community.
@@ -80,8 +80,7 @@ export default function ContributionsPage() {
         <div
           role="group"
           aria-label="Filter contributions"
-          className="grid grid-cols-3
-          gap-2 rounded-xl bg-gray-100 p-1"
+          className="grid grid-cols-3 border-b border-border"
         >
           {tabs.map((tab) => (
             <button
@@ -90,9 +89,9 @@ export default function ContributionsPage() {
               aria-pressed={filter === tab.value}
               onClick={() => changeFilter(tab.value)}
               className={`
-                min-h-11 rounded-lg
-                px-2 text-xs font-medium
-                ${filter === tab.value ? "bg-primary text-white" : "text-muted"}
+                min-h-12 border-b-2
+                px-2 text-sm font-medium
+                ${filter === tab.value ? "border-primary text-primary" : "border-transparent text-muted hover:bg-background"}
               `}
             >
               {tab.label} ({tab.count})
@@ -107,7 +106,7 @@ export default function ContributionsPage() {
 
         {/* Contribution list */}
         {contributions.length > 0 ? (
-          <section className="space-y-4">
+          <section>
             {contributions.map((contribution) => (
               <ContributionCard
                 key={`${contribution.type}-${contribution.item.id}`}
@@ -118,10 +117,10 @@ export default function ContributionsPage() {
         ) : (
           <section
             className="flex flex-col
-          items-center gap-4 rounded-2xl
-          bg-gray-50 p-8 text-center"
+          items-center gap-3
+          px-3 py-10 text-center"
           >
-            <FileText size={44} className="text-muted" />
+            <FileText size={32} className="text-muted" />
 
             <h3 className="font-semibold">No contributions yet</h3>
 

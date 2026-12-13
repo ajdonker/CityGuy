@@ -28,20 +28,16 @@ export default function AboutPage() {
 
       <div className="space-y-6 p-5">
         <section
-          className="flex flex-col
-        items-center py-5 text-center"
+          className="border-b border-border py-4"
         >
           <div
-            className="mb-4 flex size-24
-          items-center justify-center
-          rounded-3xl bg-primary text-white"
+            className="mb-3 text-primary"
           >
-            <MapPin size={48} />
+            <MapPin size={32} />
           </div>
 
           <h2
-            className="text-3xl font-bold
-          text-primary"
+            className="text-2xl font-semibold text-text-main"
           >
             City Guy
           </h2>
@@ -52,7 +48,7 @@ export default function AboutPage() {
         </section>
 
         <section className="space-y-3">
-          <h3 className="font-bold">Our purpose</h3>
+          <h3 className="font-semibold">Our purpose</h3>
 
           <p
             className="text-sm leading-relaxed
@@ -63,7 +59,7 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section className="space-y-3">
+        <section className="divide-y divide-border">
           {features.map((feature) => {
             const Icon = feature.icon;
 
@@ -71,10 +67,9 @@ export default function AboutPage() {
               <article
                 key={feature.title}
                 className="flex items-start
-                gap-3 rounded-xl border
-                border-border p-4"
+                gap-3 py-4"
               >
-                <Icon size={25} className="shrink-0 text-primary" />
+                <Icon size={20} className="shrink-0 text-muted" />
 
                 <div>
                   <h3 className="font-semibold">{feature.title}</h3>

@@ -11,22 +11,22 @@ const categoryConfig = {
   park: {
     label: "Parks",
     icon: Trees,
-    style: "bg-green-100 text-green-800",
+    style: "text-success",
   },
   cafe: {
     label: "Café",
     icon: Coffee,
-    style: "bg-amber-100 text-amber-800",
+    style: "text-warning",
   },
   facility: {
     label: "Facilities",
     icon: Building2,
-    style: "bg-blue-100 text-blue-800",
+    style: "text-primary",
   },
   activity: {
     label: "Activities",
     icon: Bike,
-    style: "bg-purple-100 text-purple-800",
+    style: "text-muted",
   },
 };
 
@@ -40,21 +40,22 @@ export default function CategoryCard({ category, onClick }: CategoryCardProps) {
       onClick={onClick}
       className={`
         flex
-        min-h-28
-        flex-col
+        min-h-12
+        min-w-0
         items-center
-        justify-center
-        gap-3
-        rounded-2xl
-        p-4
-        transition-transform
-        active:scale-95
-        ${config.style}
+        gap-2.5
+        rounded-lg
+        border border-border
+        bg-surface
+        px-3 py-2.5
+        text-text-main
+        transition-colors
+        hover:bg-background
       `}
     >
-      <Icon size={34} strokeWidth={1.8} />
+      <Icon size={20} strokeWidth={1.8} className={`shrink-0 ${config.style}`} />
 
-      <span className="text-sm font-semibold">{config.label}</span>
+      <span className="min-w-0 break-words text-left text-sm font-medium">{config.label}</span>
     </button>
   );
 }

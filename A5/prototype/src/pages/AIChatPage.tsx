@@ -155,18 +155,18 @@ export default function AIChatPage() {
         <header
           className="flex shrink-0
         items-center gap-3 border-b
-        border-border bg-white p-4"
+        border-border bg-surface p-4"
         >
           <div
-            className="flex size-12
+            className="flex size-10
           shrink-0 items-center justify-center
-          rounded-xl bg-green-100 text-primary"
+          text-primary"
           >
-            <Sparkles size={26} />
+            <Sparkles size={22} />
           </div>
 
           <div className="min-w-0 flex-1">
-            <h1 className="font-bold">City Guy Assistant</h1>
+            <h1 className="font-semibold">City Guy Assistant</h1>
 
             <p className="text-xs text-muted">Discover your city</p>
           </div>
@@ -174,10 +174,11 @@ export default function AIChatPage() {
           <button
             type="button"
             aria-label="Start a new conversation"
+            title="Start a new conversation"
             onClick={() => setShowResetDialog(true)}
             className="flex size-11
             items-center justify-center
-            rounded-xl text-primary
+            rounded-lg text-primary
             hover:bg-background"
           >
             <RotateCcw size={22} />
@@ -190,7 +191,7 @@ export default function AIChatPage() {
           aria-label="Conversation"
           aria-live="polite"
           className="min-h-0 flex-1
-          space-y-5 overflow-y-auto p-4"
+          space-y-5 overflow-y-auto bg-background p-4"
         >
           {messages.map((message) => (
             <ChatBubble key={message.id} message={message} />
@@ -219,18 +220,17 @@ export default function AIChatPage() {
                       type="button"
                       disabled={isThinking}
                       onClick={() => handleSend(prompt.message)}
-                      className="flex min-h-20
-                      flex-col items-start
-                      justify-center gap-2
-                      rounded-xl border
-                      border-border p-3
+                      className="flex min-h-12 min-w-0
+                      items-center gap-2
+                      rounded-lg border
+                      border-border bg-surface px-3 py-2.5
                       text-left hover:border-primary"
                     >
-                      <Icon size={21} className="text-primary" />
+                      <Icon size={18} className="shrink-0 text-muted" />
 
                       <span
                         className="text-xs
-                      font-medium"
+                      break-words font-medium"
                       >
                         {prompt.label}
                       </span>
@@ -247,7 +247,7 @@ export default function AIChatPage() {
               <div
                 className="flex size-9
               items-center justify-center
-              rounded-full bg-green-100
+              rounded-full bg-surface
               text-primary"
               >
                 <Sparkles size={18} />
@@ -255,7 +255,7 @@ export default function AIChatPage() {
 
               <div
                 className="flex items-center
-              gap-1 rounded-2xl bg-gray-100
+              gap-1 rounded-lg border border-border bg-surface
               px-4 py-4"
               >
                 {[0, 1, 2].map((index) => (
@@ -306,10 +306,10 @@ export default function AIChatPage() {
             aria-modal="true"
             aria-labelledby="reset-chat-title"
             className="w-full max-w-sm
-            space-y-4 rounded-2xl
-            bg-white p-6 shadow-xl"
+            space-y-4 rounded-lg
+            bg-surface p-6 shadow-xl"
           >
-            <h2 id="reset-chat-title" className="text-lg font-bold">
+            <h2 id="reset-chat-title" className="text-lg font-semibold">
               Start a new conversation?
             </h2>
 
@@ -324,7 +324,7 @@ export default function AIChatPage() {
               <button
                 type="button"
                 onClick={() => setShowResetDialog(false)}
-                className="min-h-12 rounded-xl
+                className="min-h-12 rounded-lg
                 border border-border
                 font-medium"
               >
@@ -334,7 +334,7 @@ export default function AIChatPage() {
               <button
                 type="button"
                 onClick={resetConversation}
-                className="min-h-12 rounded-xl
+                className="min-h-12 rounded-lg
                 bg-primary font-medium
                 text-white"
               >
