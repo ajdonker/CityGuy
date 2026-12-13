@@ -41,23 +41,8 @@ export default function HomePage() {
           <SearchBar onClick={() => navigate("/find")} />
         </section>
 
-        {/* Categories section */}
-        <section className="px-5 py-5">
-          <h2 className="mb-3 text-base font-semibold">Explore categories</h2>
-
-          <div className="grid grid-cols-2 gap-2">
-            {categories.map((category) => (
-              <CategoryCard
-                key={category}
-                category={category}
-                onClick={() => handleCategoryClick(category)}
-              />
-            ))}
-          </div>
-        </section>
-
         {/* AI Assistant section */}
-        <section className="border-y border-border bg-background px-5 py-5">
+        <section className="border-b border-border bg-background px-5 py-5">
           <div className="mb-2 flex items-center gap-2">
             <Sparkles size={20} className="shrink-0 text-muted" aria-hidden="true" />
 
@@ -76,6 +61,21 @@ export default function HomePage() {
 
             <ArrowRight size={20} className="shrink-0" />
           </Button>
+        </section>
+
+        {/* Categories section */}
+        <section className="px-5 py-5">
+          <h2 className="mb-3 text-base font-semibold">Explore categories</h2>
+
+          <div className="grid grid-cols-2 gap-2">
+            {categories.map((category) => (
+              <CategoryCard
+                key={category}
+                category={category}
+                onClick={() => handleCategoryClick(category)}
+              />
+            ))}
+          </div>
         </section>
       </div>
     </MobileLayout>
