@@ -167,6 +167,12 @@ Each location also includes a distinct sample community photograph. The Photos t
 
 Photos attached to saved reviews and reports are stored in LocalStorage with the contribution. The latest uploaded photos take priority in place previews, including search results and place details. The Photos tab includes uploads from both reviews and reports. Contribution cards display their own attached photos and use the bundled location photo when no attachment is available.
 
+### User avatar
+
+The demo user's portrait is bundled at `public/images/user-avatar.jpg` and credited in the same photo sources file. A shared avatar component displays it in the header, user chat messages, profile, and the user's own reviews. This is a sample portrait, not a photograph of an actual project participant. Existing saved custom avatars take priority; saved users without an avatar receive the bundled portrait without resetting their data. If a custom image fails, the portrait is used instead, with initials as a final fallback.
+
+The AI assistant uses a Doraemon image with AI-thickened whiskers in chat messages and the thinking indicator. The edited avatar is bundled at `public/images/assistant-doraemon-bold.png`; the original is preserved at `public/images/assistant-doraemon.png`. Its source, rights information, and edit prompt are recorded in `public/images/assistant-avatar.json`. The underlying character artwork is third-party copyrighted material, not an Unsplash photograph. If it cannot load, a smile icon is shown instead; the user's portrait and the shared header remain unchanged.
+
 To prepare for a new usability testing session:
 
 1. Save the previous participant's observations and required evidence.

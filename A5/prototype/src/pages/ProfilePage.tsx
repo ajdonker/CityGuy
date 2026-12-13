@@ -13,6 +13,7 @@ import { useNavigate } from "react-router-dom";
 
 import MobileLayout from "../layouts/MobileLayout";
 import Header from "../components/Header";
+import UserAvatar from "../components/UserAvatar";
 
 import { useApp } from "../hooks/useApp";
 
@@ -28,8 +29,6 @@ export default function ProfilePage() {
   const [resetError, setResetError] = useState("");
 
   const stats = getProfileStats(data);
-  const initials = data.user.name.trim().split(/\s+/)
-    .slice(0, 2).map((name) => name.charAt(0)).join("").toUpperCase() || "CG";
 
   const statItems = [
     {
@@ -101,22 +100,7 @@ export default function ProfilePage() {
         aria-label="Your profile"
         className="flex items-center gap-4 border-b border-primary-hover bg-primary px-5 py-7 text-white"
       >
-        <div
-          className="flex size-16 shrink-0
-          items-center justify-center
-          overflow-hidden rounded-full
-          bg-surface text-primary ring-4 ring-white/20"
-        >
-          {data.user.avatar ? (
-            <img
-              src={data.user.avatar}
-              alt={data.user.name}
-              className="size-full object-cover"
-            />
-          ) : (
-            <span aria-hidden="true" className="text-2xl font-semibold">{initials}</span>
-          )}
-        </div>
+        <UserAvatar user={data.user} className="size-16 text-2xl ring-4 ring-white/20" />
 
         <div className="min-w-0 flex-1">
           <h2 className="break-words text-2xl font-semibold">{data.user.name}</h2>

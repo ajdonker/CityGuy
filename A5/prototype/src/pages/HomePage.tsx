@@ -28,7 +28,7 @@ export default function HomePage() {
         {/* Place discovery section */}
         <section className="border-b border-border bg-background px-5 py-6">
           <div className="mb-2 flex items-center gap-2">
-            <Compass size={20} className="shrink-0 text-muted" aria-hidden="true" />
+            <Compass size={20} className="shrink-0 text-primary" aria-hidden="true" />
 
             <h2 className="text-xl font-semibold text-text-main">Discover your city</h2>
           </div>
@@ -44,9 +44,9 @@ export default function HomePage() {
         {/* AI Assistant section */}
         <section className="border-b border-border bg-background px-5 py-5">
           <div className="mb-2 flex items-center gap-2">
-            <Sparkles size={20} className="shrink-0 text-muted" aria-hidden="true" />
+            <Sparkles size={20} className="shrink-0 text-primary" aria-hidden="true" />
 
-            <h2 className="text-base font-semibold">Not sure where to go?</h2>
+            <h2 className="text-xl font-semibold text-text-main">Not sure where to go?</h2>
           </div>
 
           <p className="mb-4 text-sm leading-relaxed text-muted">
@@ -67,7 +67,7 @@ export default function HomePage() {
         <section className="px-5 py-5">
           <h2 className="mb-3 text-base font-semibold">Explore categories</h2>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-3">
             {categories.map((category) => (
               <CategoryCard
                 key={category}

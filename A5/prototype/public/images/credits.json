@@ -1,5 +1,5 @@
 {
-  "purpose": "Illustrative sample photographs for fictional City Guy prototype locations, not actual user uploads or verified photographs of these locations.",
+  "purpose": "Illustrative sample photographs for fictional City Guy prototype locations and a sample user avatar. These are not actual user uploads or verified photographs of prototype locations or participants.",
   "license": "Unsplash License",
   "licenseUrl": "https://unsplash.com/license",
   "photos": [
@@ -90,6 +90,13 @@
       "source": "https://unsplash.com/photos/outdoor-gym-equipment-in-a-park-setting-cPs14Zdl3ms",
       "image": "https://images.unsplash.com/photo-1764885531407-5419366dfd76",
       "photographer": "LEDC"
+    },
+    {
+      "file": "user-avatar.jpg",
+      "role": "default-avatar",
+      "source": "https://unsplash.com/photos/man-wearing-henley-top-portrait-7YVZYZeITc8",
+      "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
+      "photographer": "Jurica Koletic"
     }
   ]
 }

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
 import {
-  Sparkles,
   RotateCcw,
   Trees,
   Coffee,
@@ -10,10 +9,12 @@ import {
 } from "lucide-react";
 
 import MobileLayout from "../layouts/MobileLayout";
+import Header from "../components/Header";
 import { createId } from "../utils/id";
 
 import ChatBubble from "../components/ChatBubble";
 import ChatInput from "../components/ChatInput";
+import AssistantAvatar from "../components/AssistantAvatar";
 
 import { useApp } from "../hooks/useApp";
 
@@ -152,38 +153,21 @@ export default function AIChatPage() {
     <MobileLayout>
       <div className="flex h-full min-h-0 flex-col">
         {/* Chat header */}
-        <header
-          className="flex shrink-0
-        items-center gap-3 border-b
-        border-border bg-surface p-4"
-        >
-          <div
-            className="flex size-10
-          shrink-0 items-center justify-center
-          text-primary"
-          >
-            <Sparkles size={22} />
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <h1 className="font-semibold">City Guy Assistant</h1>
-
-            <p className="text-xs text-muted">Discover your city</p>
-          </div>
-
-          <button
-            type="button"
-            aria-label="Start a new conversation"
-            title="Start a new conversation"
-            onClick={() => setShowResetDialog(true)}
-            className="flex size-11
-            items-center justify-center
-            rounded-lg text-primary
-            hover:bg-background"
-          >
-            <RotateCcw size={22} />
-          </button>
-        </header>
+        <Header
+          title="City Guy Assistant"
+          showProfile={false}
+          actions={
+            <button
+              type="button"
+              aria-label="Start a new conversation"
+              title="Start a new conversation"
+              onClick={() => setShowResetDialog(true)}
+              className="flex size-11 shrink-0 items-center justify-center rounded-lg text-primary hover:bg-background"
+            >
+              <RotateCcw size={22} aria-hidden="true" />
+            </button>
+          }
+        />
 
         {/* Chat messages */}
         <div
@@ -244,14 +228,7 @@ export default function AIChatPage() {
           {/* Thinking indicator */}
           {isThinking && (
             <div role="status" className="flex items-center gap-2">
-              <div
-                className="flex size-9
-              items-center justify-center
-              rounded-full bg-surface
-              text-primary"
-              >
-                <Sparkles size={18} />
-              </div>
+              <AssistantAvatar />
 
               <div
                 className="flex items-center

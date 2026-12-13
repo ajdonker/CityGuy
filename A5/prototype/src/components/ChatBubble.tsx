@@ -1,10 +1,11 @@
-import { Bot, UserRound } from "lucide-react";
-
 import { useNavigate } from "react-router-dom";
 
 import type { ChatMessage } from "../types";
 
 import PlaceCard from "./PlaceCard";
+import UserAvatar from "./UserAvatar";
+import AssistantAvatar from "./AssistantAvatar";
+import { useApp } from "../hooks/useApp";
 
 import { getPlaceById } from "../services/placeService";
 
@@ -14,6 +15,7 @@ interface ChatBubbleProps {
 
 export default function ChatBubble({ message }: ChatBubbleProps) {
   const navigate = useNavigate();
+  const { data } = useApp();
 
   const isUser = message.role === "user";
 
@@ -29,20 +31,16 @@ export default function ChatBubble({ message }: ChatBubbleProps) {
         ${isUser ? "flex-row-reverse" : ""}
       `}
     >
-      <div
-        className={`
-          flex size-9 shrink-0 items-center
-          justify-center rounded-full
-          ${isUser ? "bg-background text-muted" : "bg-surface text-primary"}
-        `}
-      >
-        {isUser ? <UserRound size={19} /> : <Bot size={20} />}
-      </div>
+      {isUser ? (
+        <UserAvatar user={data.user} className="size-9" />
+      ) : (
+        <AssistantAvatar />
+      )}
 
       <div
         className={`
-          min-w-0 max-w-[85%] space-y-3
-          ${isUser ? "items-end" : ""}
+          min-w-0 space-y-3
+          ${isUser ? "max-w-[85%] items-end" : "max-w-[calc(100%_-_58px)]"}
         `}
       >
         <div

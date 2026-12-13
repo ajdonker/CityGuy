@@ -18,9 +18,12 @@ export const featureLabels: Record<PlaceFeature, string> = {
   restroom: "Restroom",
 };
 
+export const defaultUserAvatar = "/images/user-avatar.jpg";
+
 export const currentUser: User = {
   id: "user-001",
   name: "Alex",
+  avatar: defaultUserAvatar,
 };
 
 export const places: Place[] = [

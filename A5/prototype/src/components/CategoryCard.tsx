@@ -26,7 +26,7 @@ const categoryConfig = {
   activity: {
     label: "Activities",
     icon: Bike,
-    style: "text-muted",
+    style: "text-lime-600",
   },
 };
 
@@ -40,22 +40,24 @@ export default function CategoryCard({ category, onClick }: CategoryCardProps) {
       onClick={onClick}
       className={`
         flex
-        min-h-12
+        min-h-24
         min-w-0
+        flex-col
         items-center
-        gap-2.5
+        justify-center
+        gap-2
         rounded-lg
         border border-border
         bg-surface
-        px-3 py-2.5
+        p-4
         text-text-main
         transition-colors
         hover:bg-background
       `}
     >
-      <Icon size={20} strokeWidth={1.8} className={`shrink-0 ${config.style}`} />
+      <Icon size={32} strokeWidth={1.8} className={`shrink-0 ${config.style}`} aria-hidden="true" />
 
-      <span className="min-w-0 break-words text-left text-sm font-medium">{config.label}</span>
+      <span className="min-w-0 break-words text-center text-sm font-medium">{config.label}</span>
     </button>
   );
 }

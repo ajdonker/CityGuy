@@ -1,0 +1,14 @@
+{
+  "asset": "assistant-doraemon-bold.png",
+  "originalAsset": "assistant-doraemon.png",
+  "delivery": "286x348 transparent PNG, framed with CSS in a 50x50 circular chat avatar",
+  "origin": "AI-edited derivative of the third-party Doraemon character illustration downloaded from Wikimedia",
+  "editTool": "Built-in OpenAI image generation tool",
+  "editPrompt": "Use case: precise-object-edit. Edit target: the supplied Doraemon illustration. Change only the six black whisker lines on his cheeks: make each whisker about three times thicker, solid black with smooth clean edges, following exactly its existing position, angle, length, and curve. The whiskers must remain readable when this illustration is displayed as a 50-by-50-pixel chat avatar. Preserve the character's existing pose, silhouette, facial expression, eyes, red nose, mouth, blue and white coloring, collar, bell, hands, feet, and all other linework. Preserve the original portrait framing and transparent background. Do not redesign or redraw the rest of the character, add features, change proportions, or add text.",
+  "source": "https://en.wikipedia.org/wiki/File:Doraemon_character.png",
+  "image": "https://upload.wikimedia.org/wikipedia/en/b/bd/Doraemon_character.png",
+  "copyrightOwnerAsListedBySource": "Fujiko Fujio",
+  "rights": "The source identifies this as non-free copyrighted character artwork. It is not covered by the Unsplash license and does not imply endorsement.",
+  "purpose": "City Guy Assistant chat avatar; separate from the human user's portrait",
+  "note": "Whiskers were thickened for legibility at small avatar sizes. The unedited source is preserved in originalAsset."
+}

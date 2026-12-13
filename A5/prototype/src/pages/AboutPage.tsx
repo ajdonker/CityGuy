@@ -65,16 +65,6 @@ export default function AboutPage() {
           aria-labelledby="about-purpose-title"
           className="content-section"
         >
-          <img
-            src="/images/riverside-garden.jpg"
-            alt="Benches beside a path in a public garden"
-            decoding="async"
-            width={1200}
-            height={900}
-            className="aspect-video w-full rounded-lg
-            object-cover object-[center_65%]"
-          />
-
           <h3
             id="about-purpose-title"
             className="section-heading"
