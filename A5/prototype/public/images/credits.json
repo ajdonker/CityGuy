@@ -1,0 +1,47 @@
+{
+  "purpose": "Illustrative sample photographs for fictional City Guy prototype locations, not actual user uploads or verified photographs of these locations.",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "photos": [
+    {
+      "file": "riverside-garden.jpg",
+      "placeId": "riverside-garden",
+      "source": "https://unsplash.com/photos/a-group-of-benches-sit-unoccupied-_cXQW5Nw8Tg",
+      "image": "https://images.unsplash.com/photo-1666544607099-d6c3ed2109b0",
+      "photographer": "Raihan Kibria"
+    },
+    {
+      "file": "center-garden.jpg",
+      "placeId": "center-garden",
+      "source": "https://unsplash.com/photos/a-park-bench-sitting-in-the-middle-of-a-lush-green-park-aojfa7TPjsg",
+      "image": "https://images.unsplash.com/photo-1679590523731-fbd3f673c365"
+    },
+    {
+      "file": "central-park.jpg",
+      "placeId": "central-park",
+      "source": "https://unsplash.com/photos/2Y7fSl5PlVE",
+      "image": "https://images.unsplash.com/photo-1659051636394-6c8dfb0b36de",
+      "photographer": "D21_Gallery"
+    },
+    {
+      "file": "campus.jpg",
+      "placeId": "engineering-campus",
+      "source": "https://unsplash.com/photos/a-walkway-leading-to-a-building-with-arches-UgL1mmzod3Q",
+      "image": "https://images.unsplash.com/photo-1685410613011-23d2794971a7",
+      "photographer": "Pedro Gandra"
+    },
+    {
+      "file": "cafe.jpg",
+      "placeId": "garden-cafe",
+      "source": "https://unsplash.com/photos/a-restaurant-with-tables-and-chairs-outside-of-it-28vKXKeU6Bs",
+      "image": "https://images.unsplash.com/photo-1679828406311-84e919c2730b",
+      "photographer": "Zhanna Dvalishvili"
+    },
+    {
+      "file": "fitness.jpg",
+      "placeId": "outdoor-fitness",
+      "source": "https://unsplash.com/photos/a-playground-with-swings-and-swings-in-a-park-Ok8GCO4NXbc",
+      "image": "https://images.unsplash.com/photo-1679163539687-f9a2c8e85224"
+    }
+  ]
+}

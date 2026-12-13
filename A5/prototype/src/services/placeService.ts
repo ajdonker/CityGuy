@@ -1,6 +1,6 @@
 import { places } from "../data/mockData";
 
-import type { Place, Review } from "../types";
+import type { Place, Review, Report } from "../types";
 
 export function getPlaceById(placeId: string | undefined): Place | undefined {
   return places.find((place) => place.id === placeId);
@@ -27,6 +27,21 @@ export function getPlaceRating(place: Place, reviews: Review[]): number {
   return Number((total / placeReviews.length).toFixed(1));
 }
 
-export function getPlacePhotos(reviews: Review[], placeId: string): string[] {
-  return getPlaceReviews(placeId, reviews).flatMap((review) => review.photos);
+export function getPlacePhotos(
+  reviews: Review[],
+  placeId: string,
+  reports: Report[] = [],
+): string[] {
+  const contributions = [...reviews, ...reports]
+    .filter((contribution) => contribution.placeId === placeId)
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
+
+  return [...new Set(contributions.flatMap((item) => item.photos).filter(Boolean))];
+}
+
+export function getPlaceImageSources(place: Place, photos: string[] = []): string[] {
+  return [...new Set([...photos, place.image].filter(Boolean))];
 }

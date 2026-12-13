@@ -73,9 +73,12 @@ export default function HomePage() {
             recommendations.
           </p>
 
-          <Button fullWidth onClick={() => navigate("/ai")}>
-            Ask AI Assistant
-            <ArrowRight size={18} />
+          <Button fullWidth onClick={() => navigate("/ai")} className="min-h-14">
+            <Sparkles size={21} className="shrink-0" />
+
+            <span className="flex-1 text-left">Ask AI Assistant</span>
+
+            <ArrowRight size={20} className="shrink-0" />
           </Button>
         </section>
       </div>

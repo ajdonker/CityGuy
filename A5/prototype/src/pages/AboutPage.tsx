@@ -1,4 +1,4 @@
-import { MapPin, Trees, Sparkles, UsersRound, ShieldCheck } from "lucide-react";
+import { MapPin, Trees, Sparkles, UsersRound } from "lucide-react";
 
 import MobileLayout from "../layouts/MobileLayout";
 import Header from "../components/Header";
