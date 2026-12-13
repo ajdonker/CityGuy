@@ -1,4 +1,4 @@
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight, Compass } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
 
@@ -25,20 +25,21 @@ export default function HomePage() {
       <Header />
 
       <div className="space-y-7 px-5 py-6">
-        {/* Welcome section */}
-        <section>
-          <h2 className="text-2xl font-bold tracking-tight text-text-main">
-            Discover your city
-          </h2>
+        {/* Place discovery section */}
+        <section className="rounded-2xl border border-green-100 bg-background p-5">
+          <div className="mb-3 flex items-center gap-3">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-green-100 text-primary">
+              <Compass size={24} aria-hidden="true" />
+            </div>
 
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+            <h2 className="font-semibold text-text-main">Discover your city</h2>
+          </div>
+
+          <p className="mb-4 text-sm leading-relaxed text-muted">
             Find places that match your needs and discover useful spaces around
             you.
           </p>
-        </section>
 
-        {/* Search section */}
-        <section>
           <SearchBar onClick={() => navigate("/find")} />
         </section>
 
