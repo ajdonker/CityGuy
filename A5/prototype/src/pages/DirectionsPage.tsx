@@ -127,19 +127,6 @@ export default function DirectionsPage() {
           </div>
         </section>
 
-        {/* Prototype notice */}
-        <div
-          className="flex items-start gap-2
-        rounded-xl bg-blue-50 p-3 text-blue-800"
-        >
-          <Info size={18} className="mt-0.5 shrink-0" />
-
-          <p className="text-xs leading-relaxed">
-            This is a simulated route for the City Guy prototype. It is not
-            intended for real-world navigation.
-          </p>
-        </div>
-
         {/* Navigation controls */}
         {!navigating ? (
           <Button fullWidth onClick={() => setNavigating(true)}>
