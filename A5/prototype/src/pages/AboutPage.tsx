@@ -90,37 +90,6 @@ export default function AboutPage() {
             );
           })}
         </section>
-
-        <section
-          className="space-y-3
-        rounded-2xl bg-background p-4"
-        >
-          <div
-            className="flex
-          items-center gap-2 text-primary"
-          >
-            <ShieldCheck size={23} />
-
-            <h3 className="font-semibold">Prototype information</h3>
-          </div>
-
-          <p
-            className="text-sm leading-relaxed
-          text-muted"
-          >
-            This application is a high-fidelity prototype developed for a Human-
-            Computer Interaction course. Place information, AI recommendations,
-            navigation and authority feedback are simulated. User contributions
-            and chat history are stored locally on this device.
-          </p>
-        </section>
-
-        <p
-          className="text-center text-xs
-        text-muted"
-        >
-          City Guy · Assignment 5
-        </p>
       </div>
     </MobileLayout>
   );
