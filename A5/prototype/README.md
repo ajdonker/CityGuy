@@ -163,7 +163,7 @@ Data is not synchronized between devices or browsers. Changing the host or port 
 
 Every demo location has a bundled photograph under `public/images/`, so its default image does not depend on an external image service while running the prototype. These photographs illustrate the fictional demo locations; they are not actual participant uploads. [Photo sources and credits](public/images/credits.json) are included with the assets.
 
-Each location also includes a distinct sample community photograph. The Photos tab combines the place photograph, actual review/report uploads, and the sample community photograph in a swipeable gallery with arrow buttons, keyboard navigation, and thumbnails. Sample community photographs are labeled separately from actual uploads and do not create reviews, change ratings, or require resetting LocalStorage.
+Each location also includes a distinct sample community photograph. The Photos tab combines the place photograph, actual review/report uploads, and the sample community photograph in a swipeable gallery with keyboard navigation and thumbnails. Image descriptions distinguish sample community photographs from actual uploads. Samples do not create reviews, change ratings, or require resetting LocalStorage.
 
 Photos attached to saved reviews and reports are stored in LocalStorage with the contribution. The latest uploaded photos take priority in place previews, including search results and place details. The Photos tab includes uploads from both reviews and reports. Contribution cards display their own attached photos and use the bundled location photo when no attachment is available.
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
+import { ImageOff } from "lucide-react";
 
 import type { PlacePhoto } from "../types";
 
@@ -140,35 +140,6 @@ export default function PhotoGallery({ placeName, photos }: PhotoGalleryProps) {
             )}
           </div>
         ))}
-      </div>
-
-      <div className="flex min-h-11 items-center gap-2">
-        <button
-          type="button"
-          aria-label="Previous photo"
-          title="Previous photo"
-          disabled={currentIndex === 0}
-          onClick={() => showPhoto(currentIndex - 1)}
-          className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border text-primary hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <ChevronLeft size={20} aria-hidden="true" />
-        </button>
-
-        <div aria-live="polite" aria-atomic="true" className="min-w-0 flex-1 text-center">
-          <p className="break-words text-xs font-medium">{sourceLabels[photos[currentIndex].source]}</p>
-          <p className="text-xs tabular-nums text-muted">{currentIndex + 1} / {photos.length}</p>
-        </div>
-
-        <button
-          type="button"
-          aria-label="Next photo"
-          title="Next photo"
-          disabled={currentIndex === photos.length - 1}
-          onClick={() => showPhoto(currentIndex + 1)}
-          className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border text-primary hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <ChevronRight size={20} aria-hidden="true" />
-        </button>
       </div>
 
       {photos.length > 1 && (
