@@ -53,7 +53,7 @@ export default function ProfilePage() {
 
   const menuItems = [
     {
-      title: "My Contributions",
+      title: "Contributions",
       description: "View your posts and reports",
       icon: FileText,
       path: "/profile/contributions",
@@ -158,7 +158,7 @@ export default function ProfilePage() {
 
         {/* Profile menu */}
         <section className="space-y-3">
-          <h3 className="font-semibold">Your activity</h3>
+          <h3 className="font-semibold">My activity</h3>
 
           <div
             className="divide-y
@@ -211,7 +211,7 @@ export default function ProfilePage() {
 
         {/* Prototype testing tools */}
         <section className="space-y-3">
-          <h3 className="font-semibold">Prototype settings</h3>
+          <h3 className="font-semibold">Reset</h3>
 
           <button
             type="button"
@@ -227,7 +227,7 @@ export default function ProfilePage() {
             <RotateCcw size={22} className="shrink-0" />
 
             <div className="flex-1">
-              <p className="text-sm font-semibold">Reset prototype</p>
+              <p className="text-sm font-semibold">Reset CityGuy</p>
 
               <p className="mt-1 text-xs">Restore the initial demo data</p>
             </div>
@@ -235,13 +235,6 @@ export default function ProfilePage() {
             <ChevronRight size={18} />
           </button>
         </section>
-
-        <p
-          className="text-center text-xs
-        text-muted"
-        >
-          City Guy · High-Fidelity Prototype
-        </p>
       </div>
 
       {/* Reset confirmation dialog */}
