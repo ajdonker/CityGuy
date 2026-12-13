@@ -79,8 +79,8 @@ export default function SuccessPage() {
           leading-relaxed text-muted"
           >
             {isReview
-              ? "Your experience has been shared with the City Guy community in this prototype."
-              : "Your report has been saved in the City Guy prototype."}
+              ? "Your review has been added."
+              : "Your report has been saved."}
           </p>
         </section>
 

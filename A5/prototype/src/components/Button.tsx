@@ -36,6 +36,8 @@ export default function Button({
         text-sm
         font-semibold
         transition-colors
+        disabled:cursor-not-allowed
+        disabled:opacity-60
         ${variants[variant]}
         ${fullWidth ? "w-full" : ""}
         ${className}

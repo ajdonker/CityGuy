@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   Sparkles,
   RotateCcw,
-  Info,
   Trees,
   Coffee,
   MapPin,
@@ -184,16 +183,6 @@ export default function AIChatPage() {
             <RotateCcw size={22} />
           </button>
         </header>
-
-        {/* Prototype notice */}
-        <div
-          className="flex shrink-0
-        items-center gap-2 bg-background
-        px-4 py-2 text-xs text-primary"
-        >
-          <Info size={15} className="shrink-0" />
-          Simulated AI assistant — local place data
-        </div>
 
         {/* Chat messages */}
         <div

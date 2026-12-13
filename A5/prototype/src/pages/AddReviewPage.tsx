@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type { FormEvent } from "react";
 
@@ -42,6 +42,13 @@ export default function AddReviewPage() {
 
   const [submitting, setSubmitting] = useState(false);
 
+  const [processingPhotos, setProcessingPhotos] = useState(false);
+
+  const [validationAttempted, setValidationAttempted] = useState(false);
+
+  const ratingRef = useRef<HTMLDivElement>(null);
+  const commentRef = useRef<HTMLTextAreaElement>(null);
+
   const [error, setError] = useState("");
 
   const place = getPlaceById(placeId);
@@ -68,10 +75,28 @@ export default function AddReviewPage() {
     comment.trim().length >= 10 &&
     comment.trim().length <= 500;
 
+  const ratingError = rating < 1 || rating > 5 ? "Choose a star rating." : "";
+  const commentError = comment.trim().length < 10
+    ? "Write at least 10 characters about your experience."
+    : comment.trim().length > 500
+      ? "Keep your review within 500 characters."
+      : "";
+
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
 
-    if (!valid || submitting || !place) {
+    if (submitting || processingPhotos || !place) {
+      return;
+    }
+
+    setValidationAttempted(true);
+
+    if (!valid) {
+      if (ratingError) {
+        ratingRef.current?.querySelector("button")?.focus();
+      } else {
+        commentRef.current?.focus();
+      }
       return;
     }
 
@@ -100,7 +125,7 @@ export default function AddReviewPage() {
     <MobileLayout showNavigation={false}>
       <Header title="Add Review" showBack showProfile={false} />
 
-      <form onSubmit={handleSubmit} className="space-y-6 p-5">
+      <form noValidate onSubmit={handleSubmit} className="space-y-6 p-5">
         <section
           className="flex items-center
         gap-4 rounded-2xl bg-background p-4"
@@ -117,7 +142,11 @@ export default function AddReviewPage() {
         <section className="space-y-3 text-center">
           <h3 className="font-semibold">How was your experience?</h3>
 
-          <div className="flex justify-center">
+          <div
+            ref={ratingRef}
+            className="flex justify-center"
+            aria-describedby={validationAttempted && ratingError ? "review-rating-error" : undefined}
+          >
             <StarRating
               rating={rating}
               onChange={setRating}
@@ -125,6 +154,12 @@ export default function AddReviewPage() {
               showValue={false}
             />
           </div>
+
+          {validationAttempted && ratingError && (
+            <p id="review-rating-error" role="alert" className="text-sm text-danger">
+              {ratingError}
+            </p>
+          )}
 
           <p aria-live="polite" className="text-sm font-medium text-primary">
             {ratingLabels[rating]}
@@ -138,6 +173,7 @@ export default function AddReviewPage() {
 
           <textarea
             id="review-comment"
+            ref={commentRef}
             value={comment}
             onChange={(event) => setComment(event.target.value)}
             placeholder="Tell us about your experience..."
@@ -145,6 +181,8 @@ export default function AddReviewPage() {
             minLength={10}
             maxLength={500}
             required
+            aria-invalid={validationAttempted && Boolean(commentError)}
+            aria-describedby={validationAttempted && commentError ? "review-comment-error" : undefined}
             className="w-full resize-none rounded-xl
             border border-border p-4 text-sm"
           />
@@ -153,24 +191,22 @@ export default function AddReviewPage() {
             className="flex justify-between
           text-xs text-muted"
           >
-            <span>Minimum 10 characters</span>
-
             <span>{comment.length}/500</span>
           </div>
+
+          {validationAttempted && commentError && (
+            <p id="review-comment-error" role="alert" className="text-sm text-danger">
+              {commentError}
+            </p>
+          )}
         </section>
 
         <PhotoUpload
           photos={photos}
           onChange={setPhotos}
           disabled={submitting}
+          onProcessingChange={setProcessingPhotos}
         />
-
-        <div
-          className="rounded-xl bg-gray-50
-        p-4 text-xs leading-relaxed text-muted"
-        >
-          Your review will be visible in the prototype's community reviews.
-        </div>
 
         {error && (
           <p role="alert" className="text-sm text-danger">
@@ -178,10 +214,10 @@ export default function AddReviewPage() {
           </p>
         )}
 
-        <Button type="submit" fullWidth disabled={!valid || submitting}>
+        <Button type="submit" fullWidth disabled={submitting || processingPhotos}>
           <Send size={18} />
 
-          {submitting ? "Submitting..." : "Submit Review"}
+          {submitting ? "Submitting..." : processingPhotos ? "Processing photos..." : "Submit Review"}
         </Button>
       </form>
     </MobileLayout>

@@ -13,13 +13,13 @@ import Button from "../components/Button";
 import PlaceCard from "../components/PlaceCard";
 import FeatureChip from "../components/FeatureChip";
 import MapView from "../components/MapView";
+import SortDropdown from "../components/SortDropdown";
+import type { SortOption } from "../components/SortDropdown";
 
 import { featureLabels } from "../data/mockData";
 import { searchPlaces } from "../services/recommendation";
 
 import type { PlaceCategory, PlaceFeature } from "../types";
-
-type SortOption = "recommended" | "distance" | "rating";
 
 export default function ResultsPage() {
   const navigate = useNavigate();
@@ -109,20 +109,7 @@ export default function ResultsPage() {
             Sort by
           </label>
 
-          <select
-            id="sort-results"
-            value={sort}
-            onChange={(event) => setSort(event.target.value as SortOption)}
-            className="min-h-11 rounded-lg
-            border border-border bg-white
-            px-3 text-sm"
-          >
-            <option value="recommended">Recommended</option>
-
-            <option value="distance">Nearest</option>
-
-            <option value="rating">Highest rated</option>
-          </select>
+          <SortDropdown value={sort} onChange={setSort} />
         </div>
 
         {showMap && (

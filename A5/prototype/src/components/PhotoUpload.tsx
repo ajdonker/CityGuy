@@ -11,6 +11,7 @@ interface PhotoUploadProps {
   onChange: (photos: string[]) => void;
   maxPhotos?: number;
   disabled?: boolean;
+  onProcessingChange?: (processing: boolean) => void;
 }
 
 export default function PhotoUpload({
@@ -18,6 +19,7 @@ export default function PhotoUpload({
   onChange,
   maxPhotos = 3,
   disabled = false,
+  onProcessingChange,
 }: PhotoUploadProps) {
   const galleryRef = useRef<HTMLInputElement>(null);
 
@@ -26,6 +28,8 @@ export default function PhotoUpload({
   const [loading, setLoading] = useState(false);
 
   const [error, setError] = useState("");
+
+  const [source, setSource] = useState<"camera" | "gallery" | null>(null);
 
   const remaining = maxPhotos - photos.length;
 
@@ -39,6 +43,7 @@ export default function PhotoUpload({
     }
 
     setLoading(true);
+    onProcessingChange?.(true);
     setError("");
 
     try {
@@ -61,6 +66,7 @@ export default function PhotoUpload({
       );
     } finally {
       setLoading(false);
+      onProcessingChange?.(false);
     }
   }
 
@@ -129,16 +135,19 @@ export default function PhotoUpload({
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-3">
+      <div role="group" aria-label="Photo source" className="grid grid-cols-2 gap-3">
         <button
           type="button"
           disabled={unavailable}
-          onClick={() => cameraRef.current?.click()}
-          className="flex min-h-24 flex-col
+          aria-pressed={source === "camera"}
+          onClick={() => {
+            setSource("camera");
+            cameraRef.current?.click();
+          }}
+          className={`flex min-h-24 flex-col
           items-center justify-center gap-2
-          rounded-xl border border-dashed
-          border-primary bg-background text-primary
-          disabled:opacity-50"
+          rounded-xl border text-primary disabled:opacity-50
+          ${source === "camera" ? "border-primary bg-background" : "border-border bg-white"}`}
         >
           <Camera size={28} />
 
@@ -148,12 +157,15 @@ export default function PhotoUpload({
         <button
           type="button"
           disabled={unavailable}
-          onClick={() => galleryRef.current?.click()}
-          className="flex min-h-24 flex-col
+          aria-pressed={source === "gallery"}
+          onClick={() => {
+            setSource("gallery");
+            galleryRef.current?.click();
+          }}
+          className={`flex min-h-24 flex-col
           items-center justify-center gap-2
-          rounded-xl border border-dashed
-          border-border text-muted
-          disabled:opacity-50"
+          rounded-xl border text-primary disabled:opacity-50
+          ${source === "gallery" ? "border-primary bg-background" : "border-border bg-white"}`}
         >
           <ImagePlus size={28} />
 
