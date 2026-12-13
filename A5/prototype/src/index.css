@@ -150,6 +150,7 @@ select {
   color: var(--color-text-main);
 }
 
+
 @media (max-width: 430px) {
   body {
     background-color: #ffffff;
@@ -163,5 +164,54 @@ select {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+@layer components {
+  .page-content {
+    @apply space-y-6 p-5;
+  }
+
+  .content-section {
+    @apply space-y-3;
+  }
+
+  .section-divider {
+    @apply border-t border-border pt-6;
+  }
+
+  .section-heading {
+    @apply text-base font-semibold text-text-main;
+  }
+
+  .form-field {
+    @apply flex flex-col gap-3;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-text-main;
+  }
+
+  .form-control {
+    @apply block min-h-12 w-full rounded-lg
+    border border-border bg-surface px-4
+    text-sm text-text-main;
+  }
+
+  .form-textarea {
+    @apply block w-full resize-none rounded-lg
+    border border-border bg-surface p-4
+    text-sm text-text-main;
+  }
+
+  .form-counter {
+    @apply text-right text-xs text-muted;
+  }
+
+  .form-control-group {
+    @apply space-y-1;
+  }
+
+  .list-divider {
+    @apply divide-y divide-border;
   }
 }

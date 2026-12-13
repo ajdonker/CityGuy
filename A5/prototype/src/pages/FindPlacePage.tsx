@@ -43,74 +43,99 @@ export default function FindPlacePage() {
     <MobileLayout>
       <Header title="Find a place" showBack showProfile={false} />
 
-      <div className="space-y-4 p-5">
-        <div
-          className="search-field flex min-h-12 items-center
-        gap-3 rounded-lg border border-border bg-background px-4 transition-colors"
-        >
-          <Search size={20} className="text-muted" />
+      <div className="page-content">
 
-          <input
-            type="search"
-            aria-label="Search places"
-            placeholder="Search for a place..."
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            className="min-w-0 flex-1 bg-transparent
-            text-sm outline-none"
-          />
-        </div>
-
-        {category && (
+        {/* Search and category filters */}
+        <section className="content-section">
           <div
-            className="flex items-center
-          justify-between"
+            className="search-field flex min-h-12 items-center
+            gap-3 rounded-lg border border-border
+            bg-surface px-4 transition-colors"
           >
-            <span
-              className="rounded border border-border bg-background
-            px-2.5 py-1.5 text-sm capitalize text-text-main"
-            >
-              {category}
-            </span>
+            <Search
+              size={20}
+              className="shrink-0 text-muted"
+              aria-hidden="true"
+            />
 
-            <button
-              type="button"
-              className="text-sm text-primary"
-              onClick={() => {
-                const nextParams = new URLSearchParams(params);
-
-                nextParams.delete("category");
-
-                navigate(`/find?${nextParams.toString()}`, { replace: true });
-              }}
-            >
-              Clear category
-            </button>
+            <input
+              type="search"
+              aria-label="Search places"
+              placeholder="Search for a place..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              className="min-w-0 flex-1 bg-transparent
+              text-sm text-text-main outline-none"
+            />
           </div>
-        )}
 
-        <MapView
-          places={results}
-          onPlaceSelect={(place) => navigate(`/places/${place.id}`)}
-        />
+          {category && (
+            <div className="flex items-center justify-between gap-3">
+              <span
+                className="rounded-lg border border-border
+                bg-background px-3 py-2
+                text-sm capitalize text-text-main"
+              >
+                {category}
+              </span>
 
-        <p aria-live="polite" className="text-sm text-muted">
-          {results.length} places found nearby
-        </p>
+              <button
+                type="button"
+                className="min-h-11 shrink-0 text-sm
+                font-medium text-primary"
+                onClick={() => {
+                  const nextParams = new URLSearchParams(params);
 
-        <Button fullWidth onClick={() => navigate(buildSearchUrl("/needs"))}>
-          <SlidersHorizontal size={20} />
-          Add your needs
-        </Button>
+                  nextParams.delete("category");
 
-        <Button
-          fullWidth
-          variant="outline"
-          onClick={() => navigate(buildSearchUrl("/results"))}
-        >
-          <List size={20} />
-          View results
-        </Button>
+                  navigate(`/find?${nextParams.toString()}`, {
+                    replace: true,
+                  });
+                }}
+              >
+                Clear category
+              </button>
+            </div>
+          )}
+        </section>
+
+        {/* Map and search results summary */}
+        <section className="content-section">
+          <MapView
+            places={results}
+            onPlaceSelect={(place) =>
+              navigate(`/places/${place.id}`)
+            }
+          />
+
+          <p
+            aria-live="polite"
+            className="text-sm text-muted"
+          >
+            {results.length} places found nearby
+          </p>
+        </section>
+
+        {/* Search actions */}
+        <section className="section-divider space-y-3">
+          <Button
+            fullWidth
+            onClick={() => navigate(buildSearchUrl("/needs"))}
+          >
+            <SlidersHorizontal size={20} />
+            Add your needs
+          </Button>
+
+          <Button
+            fullWidth
+            variant="outline"
+            onClick={() => navigate(buildSearchUrl("/results"))}
+          >
+            <List size={20} />
+            View results
+          </Button>
+        </section>
+
       </div>
     </MobileLayout>
   );

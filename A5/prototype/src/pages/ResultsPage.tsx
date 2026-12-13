@@ -55,7 +55,8 @@ export default function ResultsPage() {
   if (sort === "rating") {
     sortedResults.sort(
       (a, b) =>
-        getPlaceRating(b, data.reviews) - getPlaceRating(a, data.reviews),
+        getPlaceRating(b, data.reviews) -
+        getPlaceRating(a, data.reviews),
     );
   }
 
@@ -63,92 +64,129 @@ export default function ResultsPage() {
     <MobileLayout>
       <Header title="Results" showBack showProfile={false} />
 
-      <div className="space-y-5 p-5">
-        <section>
-          <h2 aria-live="polite" className="text-xl font-semibold">
-            {results.length} places found
-          </h2>
+      <div className="page-content">
 
-          <p className="mt-1 text-sm text-muted">
-            Discover places that match your needs.
-          </p>
+        {/* Search summary */}
+        <section className="content-section">
+          <div className="space-y-1">
+            <h2
+              aria-live="polite"
+              className="text-xl font-semibold text-text-main"
+            >
+              {results.length} places found
+            </h2>
+
+            <p className="text-sm leading-relaxed text-muted">
+              Discover places that match your needs.
+            </p>
+          </div>
+
+          {selectedFeatures.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {selectedFeatures.map((feature) => (
+                <FeatureChip
+                  key={feature}
+                  label={featureLabels[feature]}
+                />
+              ))}
+            </div>
+          )}
         </section>
 
-        {selectedFeatures.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {selectedFeatures.map((feature) => (
-              <FeatureChip key={feature} label={featureLabels[feature]} />
-            ))}
-          </div>
-        )}
-
-        <div className="grid grid-cols-2 gap-3">
-          <Button
-            variant="outline"
-            onClick={() => navigate(`/needs?${params.toString()}`)}
-          >
-            <SlidersHorizontal size={18} />
-            Edit needs
-          </Button>
-
-          <Button
-            variant="outline"
-            aria-pressed={showMap}
-            onClick={() => setShowMap((previous) => !previous)}
-          >
-            <Map size={18} />
-            {showMap ? "Hide map" : "Show map"}
-          </Button>
-        </div>
-
-        <div
-          className="flex items-center
-        justify-between gap-3"
-        >
-          <label htmlFor="sort-results" className="text-sm font-medium">
-            Sort by
-          </label>
-
-          <SortDropdown value={sort} onChange={setSort} />
-        </div>
-
-        {showMap && (
-          <MapView
-            height="300px"
-            places={sortedResults}
-            onPlaceSelect={(place) => navigate(`/places/${place.id}`)}
-          />
-        )}
-
-        {sortedResults.length > 0 ? (
-          <div className="space-y-3">
-            {sortedResults.map((place) => (
-              <PlaceCard
-                key={place.id}
-                place={place}
-                selectedFeatures={selectedFeatures}
-                onClick={() => navigate(`/places/${place.id}`)}
-              />
-            ))}
-          </div>
-        ) : (
-          <section
-            className="flex flex-col
-          items-center px-3 py-10 text-center"
-          >
-            <SearchX size={32} className="mb-4 text-muted" />
-
-            <h3 className="font-semibold">No matching places</h3>
-
-            <p className="mt-2 text-sm text-muted">
-              Try changing your search or preferences.
-            </p>
-
-            <Button className="mt-5" onClick={() => navigate("/find")}>
-              Start a new search
+        {/* Search controls */}
+        <section className="section-divider space-y-3">
+          <div className="grid grid-cols-2 gap-3">
+            <Button
+              variant="outline"
+              onClick={() =>
+                navigate(`/needs?${params.toString()}`)
+              }
+            >
+              <SlidersHorizontal size={18} />
+              Edit needs
             </Button>
-          </section>
-        )}
+
+            <Button
+              variant="outline"
+              aria-pressed={showMap}
+              onClick={() =>
+                setShowMap((previous) => !previous)
+              }
+            >
+              <Map size={18} />
+              {showMap ? "Hide map" : "Show map"}
+            </Button>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <label
+              htmlFor="sort-results"
+              className="form-label"
+            >
+              Sort by
+            </label>
+
+            <SortDropdown
+              value={sort}
+              onChange={setSort}
+            />
+          </div>
+        </section>
+
+        {/* Search results */}
+        <section
+          aria-label="Search results"
+          className="section-divider space-y-3"
+        >
+          {showMap && (
+            <MapView
+              height="300px"
+              places={sortedResults}
+              onPlaceSelect={(place) =>
+                navigate(`/places/${place.id}`)
+              }
+            />
+          )}
+
+          {sortedResults.length > 0 ? (
+            <div className="space-y-3">
+              {sortedResults.map((place) => (
+                <PlaceCard
+                  key={place.id}
+                  place={place}
+                  selectedFeatures={selectedFeatures}
+                  onClick={() =>
+                    navigate(`/places/${place.id}`)
+                  }
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center px-3 py-6 text-center">
+              <SearchX
+                size={32}
+                className="mb-3 text-muted"
+                aria-hidden="true"
+              />
+
+              <h3 className="section-heading">
+                No matching places
+              </h3>
+
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Try changing your search or preferences.
+              </p>
+
+              <Button
+                className="mt-6"
+                onClick={() => navigate("/find")}
+              >
+                Start a new search
+              </Button>
+            </div>
+          )}
+        </section>
+
       </div>
     </MobileLayout>
   );

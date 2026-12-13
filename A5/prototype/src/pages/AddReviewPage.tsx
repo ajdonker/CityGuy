@@ -166,12 +166,16 @@ export default function AddReviewPage() {
           </p>
         </section>
 
-        <section className="space-y-2">
-          <label htmlFor="review-comment" className="text-sm font-medium">
+        <section className="form-field">
+          <label
+            htmlFor="review-comment"
+            className="form-label"
+          >
             Your review
           </label>
 
           <textarea
+            
             id="review-comment"
             ref={commentRef}
             value={comment}
@@ -183,8 +187,7 @@ export default function AddReviewPage() {
             required
             aria-invalid={validationAttempted && Boolean(commentError)}
             aria-describedby={validationAttempted && commentError ? "review-comment-error" : undefined}
-            className="w-full resize-none rounded-lg
-            border border-border p-4 text-sm"
+            className="form-textarea"
           />
 
           <div

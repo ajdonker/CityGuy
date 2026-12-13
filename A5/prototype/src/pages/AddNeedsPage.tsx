@@ -79,7 +79,7 @@ export default function AddNeedsPage() {
         </section>
 
         <section className="space-y-3">
-          <label htmlFor="needs-description" className="text-sm font-semibold">
+          <label htmlFor="needs-description" className="form-label">
             Describe your needs
           </label>
 
@@ -92,8 +92,7 @@ export default function AddNeedsPage() {
             }}
             placeholder="I want a quiet place with benches and drinking water..."
             rows={5}
-            className="w-full resize-none rounded-lg
-            border border-border p-4 text-sm"
+            className="form-textarea"
           />
 
           <Button
@@ -129,7 +128,7 @@ export default function AddNeedsPage() {
         </section>
 
         <section
-          className="border-y border-border py-3"
+         className="section-divider"
         >
           <p className="text-sm font-medium text-primary">
             {selected.length} needs selected

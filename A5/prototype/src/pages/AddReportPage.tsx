@@ -131,7 +131,7 @@ export default function AddReportPage() {
       <form noValidate onSubmit={handleSubmit} className="space-y-6 p-5">
         <section
           className="flex items-center
-        gap-3 border-b border-border pb-5"
+          gap-3 border-b border-border pb-6"
         >
           <PlaceImage place={place} className="size-16 shrink-0 rounded-lg" />
 
@@ -142,11 +142,15 @@ export default function AddReportPage() {
           </div>
         </section>
 
-        <section className="space-y-2">
-          <label htmlFor="report-title" className="text-sm font-medium">
-            Problem title
-          </label>
+      <section className="space-y-3">
+        <label
+          htmlFor="report-title"
+          className="block text-sm font-medium text-text-main"
+        >
+          Problem title
+        </label>
 
+        <div className="space-y-1">
           <input
             id="report-title"
             ref={titleRef}
@@ -158,25 +162,40 @@ export default function AddReportPage() {
             maxLength={80}
             required
             aria-invalid={validationAttempted && Boolean(titleError)}
-            aria-describedby={validationAttempted && titleError ? "report-title-error" : undefined}
-            className="min-h-12 w-full rounded-lg
+            aria-describedby={
+              validationAttempted && titleError
+                ? "report-title-error"
+                : undefined
+            }
+            className="block min-h-12 w-full rounded-lg
             border border-border px-4 text-sm"
           />
 
-          <p className="text-right text-xs text-muted">{title.length}/80</p>
+          <p className="text-right text-xs text-muted">
+            {title.length}/80
+          </p>
 
           {validationAttempted && titleError && (
-            <p id="report-title-error" role="alert" className="text-sm text-danger">
+            <p
+              id="report-title-error"
+              role="alert"
+              className="text-sm text-danger"
+            >
               {titleError}
             </p>
           )}
-        </section>
+        </div>
+      </section>
 
-        <section className="space-y-2">
-          <label htmlFor="report-description" className="text-sm font-medium">
-            Describe the problem
-          </label>
+      <section className="space-y-3">
+        <label
+          htmlFor="report-description"
+          className="block text-sm font-medium text-text-main"
+        >
+          Describe the problem
+        </label>
 
+        <div className="space-y-1">
           <textarea
             id="report-description"
             ref={descriptionRef}
@@ -187,25 +206,33 @@ export default function AddReportPage() {
             minLength={10}
             maxLength={1000}
             required
-            aria-invalid={validationAttempted && Boolean(descriptionError)}
-            aria-describedby={validationAttempted && descriptionError ? "report-description-error" : undefined}
-            className="w-full resize-none rounded-lg
+            aria-invalid={
+              validationAttempted && Boolean(descriptionError)
+            }
+            aria-describedby={
+              validationAttempted && descriptionError
+                ? "report-description-error"
+                : undefined
+            }
+            className="block w-full resize-none rounded-lg
             border border-border p-4 text-sm"
           />
 
-          <div
-            className="flex justify-between
-          text-xs text-muted"
-          >
-            <span>{description.length}/1000</span>
-          </div>
+          <p className="text-right text-xs text-muted">
+            {description.length}/1000
+          </p>
 
           {validationAttempted && descriptionError && (
-            <p id="report-description-error" role="alert" className="text-sm text-danger">
+            <p
+              id="report-description-error"
+              role="alert"
+              className="text-sm text-danger"
+            >
               {descriptionError}
             </p>
           )}
-        </section>
+        </div>
+      </section>
 
         <PhotoUpload
           photos={photos}
@@ -214,12 +241,10 @@ export default function AddReportPage() {
           onProcessingChange={setProcessingPhotos}
         />
 
-        <section className="space-y-3">
+        <section className="space-y-4 border-t border-border pt-6">
           <h3 className="font-semibold">Problem location</h3>
 
-          <div
-            className="border-y border-border py-3"
-          >
+          <div className="space-y-2">
             <div className="flex items-center gap-3">
               <MapPin size={20} className="shrink-0 text-muted" />
 
@@ -237,7 +262,7 @@ export default function AddReportPage() {
             <button
               type="button"
               onClick={() => setShowMap((previous) => !previous)}
-              className="mt-3 min-h-11
+              className="min-h-11
               text-sm font-medium text-primary"
             >
               {showMap ? "Hide map" : "View on map"}
