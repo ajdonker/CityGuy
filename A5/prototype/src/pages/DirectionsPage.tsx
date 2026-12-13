@@ -7,7 +7,6 @@ import {
   Navigation,
   Flag,
   X,
-  Info,
 } from "lucide-react";
 
 import { useNavigate, useParams } from "react-router-dom";
@@ -141,7 +140,7 @@ export default function DirectionsPage() {
               p-3 text-center text-sm
               font-medium text-primary"
             >
-              Navigation simulation in progress
+              Navigation in progress
             </div>
 
             <Button

@@ -101,7 +101,7 @@ export default function MapView({
             fillOpacity: 1,
           }}
         >
-          <Popup>Your simulated location</Popup>
+          <Popup>Your location</Popup>
         </CircleMarker>
 
         {places.map((place) => (

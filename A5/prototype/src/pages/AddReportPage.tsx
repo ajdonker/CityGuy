@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type { FormEvent } from "react";
 
-import { MapPin, CheckCircle2, Flag, Info } from "lucide-react";
+import { MapPin, CheckCircle2, Flag } from "lucide-react";
 
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -37,6 +37,14 @@ export default function AddReportPage() {
 
   const [submitting, setSubmitting] = useState(false);
 
+  const [processingPhotos, setProcessingPhotos] = useState(false);
+
+  const [validationAttempted, setValidationAttempted] = useState(false);
+
+  const titleRef = useRef<HTMLInputElement>(null);
+  const descriptionRef = useRef<HTMLTextAreaElement>(null);
+  const locationRef = useRef<HTMLInputElement>(null);
+
   const [error, setError] = useState("");
 
   const place = getPlaceById(placeId);
@@ -64,10 +72,30 @@ export default function AddReportPage() {
     description.trim().length <= 1000 &&
     locationConfirmed;
 
+  const titleError = title.trim().length < 3
+    ? "Enter a problem title of at least 3 characters."
+    : title.trim().length > 80
+      ? "Keep the title within 80 characters."
+      : "";
+  const descriptionError = description.trim().length < 10
+    ? "Describe the problem in at least 10 characters."
+    : description.trim().length > 1000
+      ? "Keep the description within 1,000 characters."
+      : "";
+
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
 
-    if (!valid || submitting || !place) {
+    if (submitting || processingPhotos || !place) {
+      return;
+    }
+
+    setValidationAttempted(true);
+
+    if (!valid) {
+      if (titleError) titleRef.current?.focus();
+      else if (descriptionError) descriptionRef.current?.focus();
+      else locationRef.current?.focus();
       return;
     }
 
@@ -100,7 +128,7 @@ export default function AddReportPage() {
     <MobileLayout showNavigation={false}>
       <Header title="Report a Problem" showBack showProfile={false} />
 
-      <form onSubmit={handleSubmit} className="space-y-6 p-5">
+      <form noValidate onSubmit={handleSubmit} className="space-y-6 p-5">
         <section
           className="flex items-center
         gap-4 rounded-2xl bg-background p-4"
@@ -121,6 +149,7 @@ export default function AddReportPage() {
 
           <input
             id="report-title"
+            ref={titleRef}
             type="text"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
@@ -128,11 +157,19 @@ export default function AddReportPage() {
             minLength={3}
             maxLength={80}
             required
+            aria-invalid={validationAttempted && Boolean(titleError)}
+            aria-describedby={validationAttempted && titleError ? "report-title-error" : undefined}
             className="min-h-12 w-full rounded-xl
             border border-border px-4 text-sm"
           />
 
           <p className="text-right text-xs text-muted">{title.length}/80</p>
+
+          {validationAttempted && titleError && (
+            <p id="report-title-error" role="alert" className="text-sm text-danger">
+              {titleError}
+            </p>
+          )}
         </section>
 
         <section className="space-y-2">
@@ -142,6 +179,7 @@ export default function AddReportPage() {
 
           <textarea
             id="report-description"
+            ref={descriptionRef}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
             placeholder="Describe what is damaged or missing..."
@@ -149,6 +187,8 @@ export default function AddReportPage() {
             minLength={10}
             maxLength={1000}
             required
+            aria-invalid={validationAttempted && Boolean(descriptionError)}
+            aria-describedby={validationAttempted && descriptionError ? "report-description-error" : undefined}
             className="w-full resize-none rounded-xl
             border border-border p-4 text-sm"
           />
@@ -157,16 +197,21 @@ export default function AddReportPage() {
             className="flex justify-between
           text-xs text-muted"
           >
-            <span>Minimum 10 characters</span>
-
             <span>{description.length}/1000</span>
           </div>
+
+          {validationAttempted && descriptionError && (
+            <p id="report-description-error" role="alert" className="text-sm text-danger">
+              {descriptionError}
+            </p>
+          )}
         </section>
 
         <PhotoUpload
           photos={photos}
           onChange={setPhotos}
           disabled={submitting}
+          onProcessingChange={setProcessingPhotos}
         />
 
         <section className="space-y-3">
@@ -209,28 +254,25 @@ export default function AddReportPage() {
           >
             <input
               type="checkbox"
+              ref={locationRef}
               checked={locationConfirmed}
               onChange={(event) => setLocationConfirmed(event.target.checked)}
               className="size-5 accent-primary"
+              aria-invalid={validationAttempted && !locationConfirmed}
+              aria-describedby={validationAttempted && !locationConfirmed ? "report-location-error" : undefined}
             />
 
             <span className="text-sm">
               I confirm that the problem is located at this place.
             </span>
           </label>
+
+          {validationAttempted && !locationConfirmed && (
+            <p id="report-location-error" role="alert" className="text-sm text-danger">
+              Confirm the problem location before submitting.
+            </p>
+          )}
         </section>
-
-        <div
-          className="flex items-start gap-2
-        rounded-xl bg-blue-50 p-4 text-blue-800"
-        >
-          <Info size={18} className="shrink-0" />
-
-          <p className="text-xs leading-relaxed">
-            This report will be saved locally for the City Guy prototype. It
-            will not be sent to a real city authority.
-          </p>
-        </div>
 
         {error && (
           <p role="alert" className="text-sm text-danger">
@@ -238,10 +280,10 @@ export default function AddReportPage() {
           </p>
         )}
 
-        <Button type="submit" fullWidth disabled={!valid || submitting}>
+        <Button type="submit" fullWidth disabled={submitting || processingPhotos}>
           <Flag size={18} />
 
-          {submitting ? "Submitting..." : "Submit Report"}
+          {submitting ? "Submitting..." : processingPhotos ? "Processing photos..." : "Submit Report"}
         </Button>
       </form>
     </MobileLayout>

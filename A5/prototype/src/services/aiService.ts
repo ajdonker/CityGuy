@@ -204,7 +204,7 @@ export function generateAIResponse(
     (place) => getMatchScore(place, intent.features) === 100,
   );
 
-  let content = "";
+  let content: string;
 
   if (perfectMatches.length === 0) {
     content =
@@ -216,7 +216,7 @@ export function generateAIResponse(
     content =
       `I found places that match your needs: ${requirements}. ` +
       (hasPartialMatches
-        ? "Some additional options only match part of your request. Check their facilities before visiting."
+        ? "Some additional options only match part of your request."
         : "Here are the best available options.");
   } else {
     content = "Here are some places that match your request:";

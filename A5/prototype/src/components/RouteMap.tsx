@@ -108,7 +108,7 @@ export default function RouteMap({
             fillOpacity: 1,
           }}
         >
-          <Popup>Simulated user location</Popup>
+          <Popup>Your location</Popup>
         </CircleMarker>
 
         <CircleMarker
@@ -125,14 +125,6 @@ export default function RouteMap({
         </CircleMarker>
       </MapContainer>
 
-      <div
-        className="pointer-events-none absolute
-      left-1/2 top-3 z-[1000] -translate-x-1/2
-      whitespace-nowrap rounded-full bg-white
-      px-3 py-1.5 text-xs font-medium shadow"
-      >
-        Simulated walking route
-      </div>
     </div>
   );
 }

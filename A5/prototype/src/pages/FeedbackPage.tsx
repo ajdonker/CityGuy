@@ -182,12 +182,6 @@ export default function FeedbackPage() {
           View my reports
         </Button>
 
-        <p
-          className="text-center text-xs
-        leading-relaxed text-muted"
-        >
-          Feedback and report statuses are simulated for this prototype.
-        </p>
       </div>
     </MobileLayout>
   );
