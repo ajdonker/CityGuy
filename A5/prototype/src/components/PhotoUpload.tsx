@@ -169,7 +169,7 @@ export default function PhotoUpload({
         >
           <ImagePlus size={28} />
 
-          <span className="text-xs font-medium">Choose photo</span>
+          <span className="text-xs font-medium">Choose photos</span>
         </button>
       </div>
 
