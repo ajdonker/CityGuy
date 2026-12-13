@@ -32,7 +32,7 @@ export default function ChatInput({
     <form
       onSubmit={handleSubmit}
       className="flex items-center gap-2
-      border-t border-border bg-white p-3"
+      border-t border-border bg-surface p-3"
     >
       <input
         type="text"
@@ -44,19 +44,20 @@ export default function ChatInput({
         disabled={disabled}
         autoComplete="off"
         className="min-h-12 min-w-0 flex-1
-        rounded-full border border-border
-        bg-gray-50 px-4 text-base
+        rounded-lg border border-border
+        bg-surface px-3 text-sm
         disabled:opacity-50"
       />
 
       <button
         type="submit"
         aria-label="Send message"
+        title="Send message"
         disabled={disabled || !message.trim()}
         className="flex size-12 shrink-0
         items-center justify-center
-        rounded-full bg-primary text-white
-        transition-opacity disabled:opacity-40"
+        rounded-lg bg-primary text-white
+        transition-colors hover:bg-primary-hover disabled:opacity-40"
       >
         <Send size={20} />
       </button>

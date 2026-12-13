@@ -3,23 +3,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #166534;
-  --color-secondary: #22C55E;
-  --color-background: #F0FDF4;
-  --color-surface: #FFFFFF;
-  --color-text-main: #1F2937;
-  --color-muted: #6B7280;
-  --color-rating: #F59E0B;
-  --color-danger: #DC2626;
-  --color-border: #E5E7EB;
+  --color-primary: #185abc;
+  --color-primary-hover: #174ea6;
+  --color-primary-soft: #e8f0fe;
+  --color-primary-selected: #d2e3fc;
+  --color-secondary: #188038;
+  --color-background: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-text-main: #202124;
+  --color-muted: #5f6368;
+  --color-rating: #b06000;
+  --color-success: #137333;
+  --color-success-soft: #e6f4ea;
+  --color-warning: #8a4b00;
+  --color-warning-soft: #fef7e0;
+  --color-danger: #c5221f;
+  --color-danger-soft: #fce8e6;
+  --color-border: #dadce0;
 
   --font-sans: "Inter", sans-serif;
 }
 
 :root {
   font-family: "Inter", sans-serif;
-  color: #1F2937;
-  background-color: #F3F4F6;
+  color: var(--color-text-main);
+  background-color: #e8eaed;
+  letter-spacing: 0;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -40,8 +49,10 @@ body {
   min-width: 320px;
   min-height: 100dvh;
   overflow: hidden;
-  background-color: #e5e7eb;
-  color: #1f2937;
+  background-color: #e8eaed;
+  color: var(--color-text-main);
+  font-size: 14px;
+  line-height: 1.5;
   font-family: "Inter", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -64,12 +75,65 @@ button,
 input,
 textarea,
 select {
-  font: inherit;
+  font-family: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid #166534;
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.search-field:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.search-field input:focus-visible {
+  outline: none;
+}
+
+.photo-strip {
+  scrollbar-width: none;
+}
+
+.photo-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
+.leaflet-marker-icon.city-guy-map-marker {
+  display: grid;
+  place-items: center;
+  border: 3px solid white;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  box-shadow: 0 1px 5px #20212440;
+}
+
+.city-guy-map-marker::after {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: white;
+  content: "";
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
 }
 
 img {
@@ -82,8 +146,8 @@ select {
   min-width: 0;
 }
 ::selection {
-  background: #DCFCE7;
-  color: #166534;
+  background: var(--color-primary-selected);
+  color: var(--color-text-main);
 }
 
 @media (max-width: 430px) {

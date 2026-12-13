@@ -12,8 +12,8 @@ export default function SearchBar({
   onClick,
 }: SearchBarProps) {
   return (
-    <Button fullWidth onClick={onClick} className="min-h-14">
-      <Search size={21} className="shrink-0" />
+    <Button fullWidth onClick={onClick}>
+      <Search size={20} className="shrink-0" />
 
       <span className="flex-1 text-left">{placeholder}</span>
 

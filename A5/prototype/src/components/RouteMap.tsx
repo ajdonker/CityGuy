@@ -70,7 +70,7 @@ export default function RouteMap({
   return (
     <div
       className="relative z-0 overflow-hidden
-      rounded-2xl"
+      rounded-lg border border-border"
       style={{ height }}
     >
       <MapContainer
@@ -91,8 +91,8 @@ export default function RouteMap({
         <Polyline
           positions={route}
           pathOptions={{
-            color: "#2563EB",
-            weight: 6,
+            color: "#185abc",
+            weight: 5,
             opacity: 0.9,
             dashArray: "8 6",
           }}
@@ -104,7 +104,7 @@ export default function RouteMap({
           pathOptions={{
             color: "#FFFFFF",
             weight: 3,
-            fillColor: "#2563EB",
+            fillColor: "#185abc",
             fillOpacity: 1,
           }}
         >
@@ -117,7 +117,7 @@ export default function RouteMap({
           pathOptions={{
             color: "#FFFFFF",
             weight: 3,
-            fillColor: "#166534",
+            fillColor: "#137333",
             fillOpacity: 1,
           }}
         >

@@ -17,6 +17,7 @@ export interface Place {
   address: string;
   image: string;
   imagePosition?: string;
+  communityPhotos?: string[];
   rating: number;
   distance: number;
   walkingTime: number;
@@ -25,6 +26,12 @@ export interface Place {
     lat: number;
     lng: number;
   };
+}
+
+export interface PlacePhoto {
+  src: string;
+  source: "place" | "community" | "sample-community";
+  imagePosition?: string;
 }
 
 export interface User {

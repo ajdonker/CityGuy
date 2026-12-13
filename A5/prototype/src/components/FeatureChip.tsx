@@ -12,14 +12,14 @@ export default function FeatureChip({
   onClick,
 }: FeatureChipProps) {
   const styles = selected
-    ? "border-primary bg-green-100 text-primary"
-    : "border-border bg-white text-muted";
+    ? "border-primary bg-primary-soft text-primary"
+    : "border-border bg-surface text-text-main hover:bg-background";
 
   if (!onClick) {
     return (
       <span
-        className="inline-flex rounded-full bg-green-50
-        px-3 py-1.5 text-xs font-medium text-primary"
+        className="inline-flex max-w-full rounded border border-border bg-background
+        px-2 py-1 text-xs text-muted"
       >
         {label}
       </span>
@@ -33,7 +33,7 @@ export default function FeatureChip({
       onClick={onClick}
       className={`
         inline-flex min-h-11 items-center gap-2
-        rounded-full border px-4 py-2
+        rounded-lg border px-3 py-2
         text-sm font-medium transition-colors
         ${styles}
       `}

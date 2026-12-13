@@ -28,8 +28,8 @@ export default function ArrivalPage() {
           className="flex min-h-[50dvh] flex-col items-center
           justify-center px-6 py-10 text-center"
         >
-          <div className="mb-5 flex size-24 shrink-0 items-center justify-center rounded-full bg-gray-100">
-            <MapPinOff size={48} className="text-muted" aria-hidden="true" />
+          <div className="mb-4 flex size-16 shrink-0 items-center justify-center rounded-full bg-background">
+            <MapPinOff size={32} className="text-muted" aria-hidden="true" />
           </div>
 
           <h2 id="destination-not-found-title" className="text-xl font-semibold text-text-main">
@@ -52,19 +52,18 @@ export default function ArrivalPage() {
       <div className="space-y-6 p-5">
         <section
           className="flex flex-col
-        items-center pt-6 text-center"
+        items-center pt-3 text-center"
         >
           <div
-            className="mb-5 flex size-24
+            className="mb-4 flex size-16
           items-center justify-center
-          rounded-full bg-green-100"
+          rounded-full bg-success-soft"
           >
-            <CheckCircle2 size={58} className="text-primary" />
+            <CheckCircle2 size={32} className="text-success" />
           </div>
 
           <h2
-            className="text-3xl font-bold
-          text-primary"
+            className="text-2xl font-semibold text-text-main"
           >
             You've arrived!
           </h2>
@@ -76,12 +75,12 @@ export default function ArrivalPage() {
 
         <section
           className="overflow-hidden
-        rounded-2xl border border-border"
+        rounded-lg border border-border"
         >
           <PlaceImage place={place} className="h-52 w-full" />
 
           <div className="p-5">
-            <h3 className="text-xl font-bold">{place.name}</h3>
+            <h3 className="text-xl font-semibold">{place.name}</h3>
 
             <div
               className="mt-2 flex items-center
@@ -95,8 +94,7 @@ export default function ArrivalPage() {
         </section>
 
         <section
-          className="rounded-2xl
-        bg-background p-5 text-center"
+          className="border-t border-border pt-5"
         >
           <h3 className="font-semibold">How was your experience?</h3>
 

@@ -24,15 +24,13 @@ export default function HomePage() {
     <MobileLayout>
       <Header />
 
-      <div className="space-y-7 px-5 py-6">
+      <div>
         {/* Place discovery section */}
-        <section className="rounded-2xl border border-green-100 bg-background p-5">
-          <div className="mb-3 flex items-center gap-3">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-green-100 text-primary">
-              <Compass size={24} aria-hidden="true" />
-            </div>
+        <section className="border-b border-border bg-background px-5 py-6">
+          <div className="mb-2 flex items-center gap-2">
+            <Compass size={20} className="shrink-0 text-muted" aria-hidden="true" />
 
-            <h2 className="font-semibold text-text-main">Discover your city</h2>
+            <h2 className="text-xl font-semibold text-text-main">Discover your city</h2>
           </div>
 
           <p className="mb-4 text-sm leading-relaxed text-muted">
@@ -44,10 +42,10 @@ export default function HomePage() {
         </section>
 
         {/* Categories section */}
-        <section>
-          <h2 className="mb-4 text-lg font-semibold">Explore categories</h2>
+        <section className="px-5 py-5">
+          <h2 className="mb-3 text-base font-semibold">Explore categories</h2>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2">
             {categories.map((category) => (
               <CategoryCard
                 key={category}
@@ -59,13 +57,11 @@ export default function HomePage() {
         </section>
 
         {/* AI Assistant section */}
-        <section className="rounded-2xl border border-green-100 bg-background p-5">
-          <div className="mb-3 flex items-center gap-3">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-green-100 text-primary">
-              <Sparkles size={24} />
-            </div>
+        <section className="border-y border-border bg-background px-5 py-5">
+          <div className="mb-2 flex items-center gap-2">
+            <Sparkles size={20} className="shrink-0 text-muted" aria-hidden="true" />
 
-            <h2 className="font-semibold">Not sure where to go?</h2>
+            <h2 className="text-base font-semibold">Not sure where to go?</h2>
           </div>
 
           <p className="mb-4 text-sm leading-relaxed text-muted">
@@ -73,8 +69,8 @@ export default function HomePage() {
             recommendations.
           </p>
 
-          <Button fullWidth onClick={() => navigate("/ai")} className="min-h-14">
-            <Sparkles size={21} className="shrink-0" />
+          <Button fullWidth onClick={() => navigate("/ai")}>
+            <Sparkles size={20} className="shrink-0" />
 
             <span className="flex-1 text-left">Ask AI Assistant</span>
 

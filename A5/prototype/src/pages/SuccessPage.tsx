@@ -6,6 +6,7 @@ import MobileLayout from "../layouts/MobileLayout";
 
 import Header from "../components/Header";
 import Button from "../components/Button";
+import StatusBadge from "../components/StatusBadge";
 
 import { useApp } from "../hooks/useApp";
 
@@ -32,7 +33,7 @@ export default function SuccessPage() {
 
   if (!contribution) {
     return (
-      <MobileLayout showNavigation={false}>
+      <MobileLayout showNavigation={true}>
         <Header title="Contribution not found" showBack showProfile={false} />
 
         <div className="space-y-4 p-5">
@@ -51,25 +52,25 @@ export default function SuccessPage() {
   const isReview = Boolean(review);
 
   return (
-    <MobileLayout showNavigation={false}>
+    <MobileLayout showNavigation={true}>
       <Header title="Confirmation" showProfile={false} />
 
       <div className="space-y-6 p-5">
         <section
           className="flex flex-col
-        items-center pt-10 text-center"
+        items-center pt-5 text-center"
         >
           <div
-            className="mb-6 flex size-28
+            className="mb-4 flex size-16
           items-center justify-center
-          rounded-full bg-green-100"
+          rounded-full bg-success-soft"
           >
-            <CheckCircle2 size={68} className="text-primary" />
+            <CheckCircle2 size={32} className="text-success" />
           </div>
 
           <h2
-            className="text-2xl font-bold
-          text-primary"
+            className="text-2xl font-semibold
+          text-text-main"
           >
             {isReview ? "Thank you for your review!" : "Report submitted!"}
           </h2>
@@ -86,13 +87,13 @@ export default function SuccessPage() {
 
         <section
           className="space-y-3
-        rounded-2xl border border-border p-5"
+        border-y border-border py-5"
         >
           <div className="flex items-center gap-3">
             {isReview ? (
-              <Star size={25} className="text-rating" />
+              <Star size={20} className="text-rating" />
             ) : (
-              <Flag size={25} className="text-primary" />
+              <Flag size={20} className="text-primary" />
             )}
 
             <h3 className="font-semibold">
@@ -126,13 +127,7 @@ export default function SuccessPage() {
                 {report.description}
               </p>
 
-              <span
-                className="inline-flex
-              rounded-full bg-green-100 px-3 py-1
-              text-xs font-medium text-primary"
-              >
-                Submitted
-              </span>
+              <StatusBadge status={report.status} />
             </>
           )}
 
@@ -171,10 +166,6 @@ export default function SuccessPage() {
           >
             <List size={18} />
             My contributions
-          </Button>
-          <Button fullWidth onClick={() => navigate("/", { replace: true })}>
-            <House size={18} />
-            Back to Home
           </Button>
         </section>
       </div>

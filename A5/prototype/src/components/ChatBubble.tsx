@@ -33,7 +33,7 @@ export default function ChatBubble({ message }: ChatBubbleProps) {
         className={`
           flex size-9 shrink-0 items-center
           justify-center rounded-full
-          ${isUser ? "bg-gray-100 text-muted" : "bg-green-100 text-primary"}
+          ${isUser ? "bg-background text-muted" : "bg-surface text-primary"}
         `}
       >
         {isUser ? <UserRound size={19} /> : <Bot size={20} />}
@@ -48,12 +48,12 @@ export default function ChatBubble({ message }: ChatBubbleProps) {
         <div
           className={`
             whitespace-pre-wrap break-words
-            rounded-2xl px-4 py-3
+            rounded-lg border px-3 py-2.5
             text-sm leading-relaxed
             ${
               isUser
-                ? "rounded-tr-sm bg-primary text-white"
-                : "rounded-tl-sm bg-gray-100 text-text-main"
+                ? "border-transparent bg-primary-soft text-text-main"
+                : "border-border bg-surface text-text-main"
             }
           `}
         >

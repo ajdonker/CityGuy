@@ -128,14 +128,14 @@ export default function AddReviewPage() {
       <form noValidate onSubmit={handleSubmit} className="space-y-6 p-5">
         <section
           className="flex items-center
-        gap-4 rounded-2xl bg-background p-4"
+        gap-3 border-b border-border pb-5"
         >
-          <PlaceImage place={place} className="size-16 shrink-0 rounded-xl" />
+          <PlaceImage place={place} className="size-16 shrink-0 rounded-lg" />
 
-          <div>
+          <div className="min-w-0">
             <p className="text-xs text-muted">Reviewing</p>
 
-            <h2 className="font-bold">{place.name}</h2>
+            <h2 className="break-words font-semibold">{place.name}</h2>
           </div>
         </section>
 
@@ -167,7 +167,7 @@ export default function AddReviewPage() {
         </section>
 
         <section className="space-y-2">
-          <label htmlFor="review-comment" className="font-semibold">
+          <label htmlFor="review-comment" className="text-sm font-medium">
             Your review
           </label>
 
@@ -183,7 +183,7 @@ export default function AddReviewPage() {
             required
             aria-invalid={validationAttempted && Boolean(commentError)}
             aria-describedby={validationAttempted && commentError ? "review-comment-error" : undefined}
-            className="w-full resize-none rounded-xl
+            className="w-full resize-none rounded-lg
             border border-border p-4 text-sm"
           />
 

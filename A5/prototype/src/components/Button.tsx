@@ -7,10 +7,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants = {
-  primary: "bg-primary text-white hover:bg-green-800",
-  secondary: "bg-green-100 text-primary hover:bg-green-200",
-  outline: "border border-primary text-primary hover:bg-green-50",
-  danger: "bg-danger text-white hover:bg-red-700",
+  primary: "border border-transparent bg-primary text-white hover:bg-primary-hover",
+  secondary: "border border-transparent bg-primary-soft text-primary hover:bg-primary-selected",
+  outline: "border border-border bg-surface text-primary hover:bg-primary-soft",
+  danger: "border border-transparent bg-danger text-white hover:bg-red-800",
 };
 
 export default function Button({
@@ -30,11 +30,11 @@ export default function Button({
         items-center
         justify-center
         gap-2
-        rounded-xl
-        px-5
+        rounded-lg
+        px-4
         py-3
         text-sm
-        font-semibold
+        font-medium
         transition-colors
         disabled:cursor-not-allowed
         disabled:opacity-60

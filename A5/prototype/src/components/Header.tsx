@@ -24,28 +24,30 @@ export default function Header({
   }
 
   return (
-    <header className="flex min-h-16 items-center gap-3 border-b border-border bg-white px-5 py-3">
+    <header className="flex min-h-16 items-center gap-2 border-b border-border bg-surface px-4 py-2">
       {showBack ? (
         <button
           type="button"
           aria-label="Go back"
+          title="Go back"
           onClick={handleBack}
-          className="flex size-11 items-center justify-center rounded-full hover:bg-gray-100"
+          className="flex size-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-background"
         >
-          <ArrowLeft size={24} />
+          <ArrowLeft size={22} />
         </button>
       ) : (
-        <MapPin size={30} className="shrink-0 text-primary" />
+        <MapPin size={24} className="mr-1 shrink-0 text-primary" />
       )}
 
-      <h1 className="flex-1 text-xl font-bold text-primary">{title}</h1>
+      <h1 className="min-w-0 flex-1 break-words text-lg font-semibold text-text-main">{title}</h1>
 
       {showProfile && (
         <button
           type="button"
           aria-label="Open profile"
+          title="Open profile"
           onClick={() => navigate("/profile")}
-          className="flex size-11 items-center justify-center rounded-full bg-background text-primary"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border text-muted hover:bg-background"
         >
           <UserRound size={22} />
         </button>

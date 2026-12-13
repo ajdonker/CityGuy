@@ -42,6 +42,54 @@
       "placeId": "outdoor-fitness",
       "source": "https://unsplash.com/photos/a-playground-with-swings-and-swings-in-a-park-Ok8GCO4NXbc",
       "image": "https://images.unsplash.com/photo-1679163539687-f9a2c8e85224"
+    },
+    {
+      "file": "riverside-garden-community.jpg",
+      "placeId": "riverside-garden",
+      "role": "sample-community",
+      "source": "https://unsplash.com/photos/I3VKSOedQP4",
+      "image": "https://images.unsplash.com/photo-1654590234034-7919030127d3",
+      "photographer": "Marija Zaric"
+    },
+    {
+      "file": "center-garden-community.jpg",
+      "placeId": "center-garden",
+      "role": "sample-community",
+      "source": "https://unsplash.com/photos/a-park-with-a-fountain-and-benches-in-the-middle-of-it-OqihuGFS97I",
+      "image": "https://images.unsplash.com/photo-1691516094936-03d4f4f29bf5",
+      "photographer": "Robert Macleod"
+    },
+    {
+      "file": "central-park-community.jpg",
+      "placeId": "central-park",
+      "role": "sample-community",
+      "source": "https://unsplash.com/photos/a-park-bench-sitting-on-top-of-a-lush-green-park-hiK5hRyvmX4",
+      "image": "https://images.unsplash.com/photo-1720522230347-d253d21ed1ed",
+      "photographer": "K8"
+    },
+    {
+      "file": "campus-community.jpg",
+      "placeId": "engineering-campus",
+      "role": "sample-community",
+      "source": "https://unsplash.com/photos/courtyard-with-arched-walkway-and-palm-trees-C1sreZSCk5o",
+      "image": "https://images.unsplash.com/photo-1772546392361-fb834b2ee9f2",
+      "photographer": "Alban"
+    },
+    {
+      "file": "cafe-community.jpg",
+      "placeId": "garden-cafe",
+      "role": "sample-community",
+      "source": "https://unsplash.com/photos/outdoor-cafe-seating-bathed-in-sunlight-ptvuDFhvdDw",
+      "image": "https://images.unsplash.com/photo-1760994908079-4f053d0d0f25",
+      "photographer": "Valentin"
+    },
+    {
+      "file": "fitness-community.jpg",
+      "placeId": "outdoor-fitness",
+      "role": "sample-community",
+      "source": "https://unsplash.com/photos/outdoor-gym-equipment-in-a-park-setting-cPs14Zdl3ms",
+      "image": "https://images.unsplash.com/photo-1764885531407-5419366dfd76",
+      "photographer": "LEDC"
     }
   ]
 }
