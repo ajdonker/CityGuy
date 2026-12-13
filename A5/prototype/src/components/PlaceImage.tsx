@@ -3,10 +3,13 @@ import { useState } from "react";
 import { Trees, Coffee, Building2, Bike } from "lucide-react";
 
 import type { Place } from "../types";
+import { useApp } from "../hooks/useApp";
+import { getPlaceImageSources, getPlacePhotos } from "../services/placeService";
 
 interface PlaceImageProps {
   place: Place;
   className?: string;
+  photos?: string[];
 }
 
 const categoryIcons = {
@@ -19,12 +22,19 @@ const categoryIcons = {
 export default function PlaceImage({
   place,
   className = "h-56 w-full",
+  photos,
 }: PlaceImageProps) {
-  const [failedImage, setFailedImage] = useState<string | null>(null);
+  const { data } = useApp();
+  const [failedImages, setFailedImages] = useState<string[]>([]);
+  const sources = getPlaceImageSources(
+    place,
+    photos ?? getPlacePhotos(data.reviews, place.id, data.reports),
+  );
+  const source = sources.find((image) => !failedImages.includes(image));
 
   const Icon = categoryIcons[place.category];
 
-  if (!place.image || failedImage === place.image) {
+  if (!source) {
     return (
       <div
         role="img"
@@ -43,9 +53,12 @@ export default function PlaceImage({
 
   return (
     <img
-      src={place.image}
+      src={source}
       alt={place.name}
-      onError={() => setFailedImage(place.image)}
+      loading="lazy"
+      decoding="async"
+      style={{ objectPosition: source === place.image ? place.imagePosition : undefined }}
+      onError={() => setFailedImages((previous) => [...previous, source])}
       className={`object-cover ${className}`}
     />
   );

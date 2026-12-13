@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 import StarRating from "./StarRating";
 import StatusBadge from "./StatusBadge";
+import PlaceImage from "./PlaceImage";
 
 import { getPlaceById } from "../services/placeService";
 
@@ -95,15 +96,15 @@ export default function ContributionCard({
 
       {/* Attached photos */}
       {item.photos.length > 0 && (
-        <div className="grid grid-cols-3 gap-2">
+        <div className={`grid gap-2 ${item.photos.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
           {item.photos.map((photo, index) => (
             <img
               key={index}
               src={photo}
               alt={`Contribution photo ${index + 1}`}
               loading="lazy"
-              className="aspect-square w-full
-              rounded-xl object-cover"
+              className={`w-full rounded-xl object-cover
+              ${item.photos.length === 1 ? "h-44" : "aspect-square"}`}
             />
           ))}
         </div>
@@ -123,7 +124,15 @@ export default function ContributionCard({
         bg-background p-3 text-left
         disabled:opacity-50"
       >
-        <MapPin size={18} className="shrink-0 text-primary" />
+        {place ? (
+          <PlaceImage
+            place={place}
+            photos={item.photos}
+            className="size-16 shrink-0 rounded-lg"
+          />
+        ) : (
+          <MapPin size={18} className="shrink-0 text-primary" />
+        )}
 
         <span
           className="flex-1

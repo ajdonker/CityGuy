@@ -48,14 +48,16 @@ export default function ReviewCard({ review }: ReviewCardProps) {
       </p>
 
       {review.photos.length > 0 && (
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className={`mt-3 grid gap-2 ${review.photos.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
           {review.photos.map((photo, index) => (
             <img
               key={index}
               src={photo}
               alt={`Review photo ${index + 1}`}
-              className="h-28 w-full rounded-xl
-              object-cover"
+              loading="lazy"
+              decoding="async"
+              className={`w-full rounded-xl object-cover
+              ${review.photos.length === 1 ? "h-44" : "h-28"}`}
             />
           ))}
         </div>

@@ -63,7 +63,7 @@ export default function PlaceDetailsPage() {
 
   const rating = getPlaceRating(place, data.reviews);
 
-  const photos = getPlacePhotos(data.reviews, place.id);
+  const photos = getPlacePhotos(data.reviews, place.id, data.reports);
 
   return (
     <MobileLayout>
@@ -234,7 +234,7 @@ export default function PlaceDetailsPage() {
             <section className="space-y-4">
               <h3 className="font-semibold">Place photos</h3>
 
-              <PlaceImage place={place} className="h-48 w-full rounded-xl" />
+              <PlaceImage place={place} photos={[]} className="h-48 w-full rounded-xl" />
 
               <h3 className="font-semibold">Community photos</h3>
 
@@ -245,6 +245,8 @@ export default function PlaceDetailsPage() {
                       key={index}
                       src={photo}
                       alt={`Community photo ${index + 1}`}
+                      loading="lazy"
+                      decoding="async"
                       className="h-32 w-full
                       rounded-xl object-cover"
                     />

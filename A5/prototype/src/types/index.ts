@@ -16,6 +16,7 @@ export interface Place {
   description: string;
   address: string;
   image: string;
+  imagePosition?: string;
   rating: number;
   distance: number;
   walkingTime: number;

@@ -1,4 +1,4 @@
-import { CheckCircle2, MapPin, Star, House } from "lucide-react";
+import { CheckCircle2, MapPin, MapPinOff, Star } from "lucide-react";
 
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -19,20 +19,34 @@ export default function ArrivalPage() {
 
   if (!place) {
     return (
-      <MobileLayout showNavigation={false}>
+      <MobileLayout showNavigation={true}>
         <Header title="Destination not found" showBack showProfile={false} />
 
-        <div className="p-5">
-          <Button fullWidth onClick={() => navigate("/")}>
-            Back to Home
-          </Button>
-        </div>
+        <section
+          role="status"
+          aria-labelledby="destination-not-found-title"
+          className="flex min-h-[50dvh] flex-col items-center
+          justify-center px-6 py-10 text-center"
+        >
+          <div className="mb-5 flex size-24 shrink-0 items-center justify-center rounded-full bg-gray-100">
+            <MapPinOff size={48} className="text-muted" aria-hidden="true" />
+          </div>
+
+          <h2 id="destination-not-found-title" className="text-xl font-semibold text-text-main">
+            Destination not found
+          </h2>
+
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
+            We couldn't find details for this destination. Please choose another
+            place to continue exploring.
+          </p>
+        </section>
       </MobileLayout>
     );
   }
 
   return (
-    <MobileLayout showNavigation={false}>
+    <MobileLayout showNavigation={true}>
       <Header title="Arrival" showBack showProfile={false} />
 
       <div className="space-y-6 p-5">
@@ -99,11 +113,6 @@ export default function ArrivalPage() {
           >
             <Star size={20} />
             Add Review
-          </Button>
-
-          <Button fullWidth onClick={() => navigate("/", { replace: true })}>
-            <House size={20} />
-            Done
           </Button>
         </section>
       </div>
