@@ -1,14 +1,21 @@
 {
-  "asset": "assistant-doraemon-bold.png",
+  "asset": "assistant-doraemon-cyan.png",
   "originalAsset": "assistant-doraemon.png",
-  "delivery": "286x348 transparent PNG, framed with CSS in a circular chat avatar matching a one-line message bubble's height, including padding and borders",
+  "previousAsset": "assistant-doraemon-bold.png",
+  "delivery": "331x321 transparent PNG exported from the generated color edit, framed with CSS in a circular chat avatar matching a one-line message bubble's height, including padding and borders",
   "origin": "AI-edited derivative of the third-party Doraemon character illustration downloaded from Wikimedia",
   "editTool": "Built-in OpenAI image generation tool",
-  "editPrompt": "Use case: precise-object-edit. Edit target: the supplied Doraemon illustration. Change only the six black whisker lines on his cheeks: make each whisker about three times thicker, solid black with smooth clean edges, following exactly its existing position, angle, length, and curve. The whiskers must remain readable when this illustration is displayed as a 50-by-50-pixel chat avatar. Preserve the character's existing pose, silhouette, facial expression, eyes, red nose, mouth, blue and white coloring, collar, bell, hands, feet, and all other linework. Preserve the original portrait framing and transparent background. Do not redesign or redraw the rest of the character, add features, change proportions, or add text.",
+  "editPrompt": "Use case: precise-object-edit. Asset type: City Guy Assistant chat avatar. Edit target: the supplied local Doraemon illustration. Recolor only the existing cyan/bright-blue filled regions of the character's head, body, arms and the blue circular rim to the darker blue-teal used by the app's assistant button: Tailwind cyan-700, oklch(52% 0.105 223.128), approximately sRGB #007595. Use this same flat main color consistently. Keep the existing illustration, pose, face, expression, composition, proportions, silhouette, circle placement, all black outlines and readable black whiskers exactly as they are. Preserve all white areas, black details, red nose, red collar, red mouth, orange tongue and yellow bell without recoloring them. Preserve the current transparent outer background with a genuine alpha channel, and keep the white regions inside the character and circle opaque white. Do not add a background, glow, shadows, text, gradients, checkerboard, extra features, cropping or padding. This is a color-only edit of the supplied artwork, not a redesign.",
+  "whiskerEditPrompt": "Use case: precise-object-edit. Edit target: the supplied Doraemon illustration. Change only the six black whisker lines on his cheeks: make each whisker about three times thicker, solid black with smooth clean edges, following exactly its existing position, angle, length, and curve. The whiskers must remain readable when this illustration is displayed as a 50-by-50-pixel chat avatar. Preserve the character's existing pose, silhouette, facial expression, eyes, red nose, mouth, blue and white coloring, collar, bell, hands, feet, and all other linework. Preserve the original portrait framing and transparent background. Do not redesign or redraw the rest of the character, add features, change proportions, or add text.",
+  "mainColor": {
+    "token": "cyan-700",
+    "css": "oklch(52% 0.105 223.128)",
+    "sRGBTarget": "#007595"
+  },
   "source": "https://en.wikipedia.org/wiki/File:Doraemon_character.png",
   "image": "https://upload.wikimedia.org/wikipedia/en/b/bd/Doraemon_character.png",
   "copyrightOwnerAsListedBySource": "Fujiko Fujio",
   "rights": "The source identifies this as non-free copyrighted character artwork. It is not covered by the Unsplash license and does not imply endorsement.",
   "purpose": "City Guy Assistant chat avatar; separate from the human user's portrait",
-  "note": "Whiskers were thickened for legibility at small avatar sizes. The unedited source is preserved in originalAsset."
+  "note": "The main blue regions were recolored to match the assistant button, while retaining the other character colors and readable whiskers. Transparency is preserved. Earlier artwork is preserved in previousAsset and originalAsset."
 }

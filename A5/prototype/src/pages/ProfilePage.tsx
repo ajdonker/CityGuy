@@ -32,7 +32,7 @@ export default function ProfilePage() {
 
   const statItems = [
     {
-      label: "Posts",
+      label: "Reviews",
       value: stats.posts,
       icon: FileText,
       style: "border-primary/20 bg-primary-soft text-primary hover:border-primary",
@@ -42,14 +42,14 @@ export default function ProfilePage() {
       label: "Reports",
       value: stats.reports,
       icon: Flag,
-      style: "border-success/20 bg-success-soft text-success hover:border-success",
+      style: "border-warning/20 bg-warning-soft text-warning hover:border-warning",
       path: "/profile/contributions?filter=reports",
     },
     {
       label: "Feedback",
       value: stats.feedback,
       icon: MessageSquare,
-      style: "border-warning/20 bg-warning-soft text-warning hover:border-warning",
+      style: "border-success/20 bg-success-soft text-success hover:border-success",
       path: "/profile/feedback",
     },
   ];
@@ -57,7 +57,7 @@ export default function ProfilePage() {
   const menuItems = [
     {
       title: "Contributions",
-      description: "View your posts and reports",
+      description: "View your reviews and reports",
       icon: FileText,
       iconStyle: "bg-primary-soft text-primary",
       path: "/profile/contributions",
@@ -71,9 +71,9 @@ export default function ProfilePage() {
     },
     {
       title: "About City Guy",
-      description: "Learn more about the prototype",
+      description: "Learn more about City Guy",
       icon: Info,
-      iconStyle: "bg-warning-soft text-warning",
+      iconStyle: "bg-teal-50 text-teal-700",
       path: "/about",
     },
   ];
@@ -216,7 +216,7 @@ export default function ProfilePage() {
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-danger">Reset CityGuy</p>
+              <p className="text-sm font-medium text-danger">Reset City Guy</p>
 
               <p className="mt-1 text-xs text-muted">Restore the initial demo data</p>
             </div>

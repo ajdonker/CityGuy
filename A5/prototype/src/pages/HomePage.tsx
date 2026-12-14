@@ -44,7 +44,7 @@ export default function HomePage() {
         {/* AI Assistant section */}
         <section className="border-b border-border bg-background px-5 py-5">
           <div className="mb-2 flex items-center gap-2">
-            <Sparkles size={20} className="shrink-0 text-primary" aria-hidden="true" />
+            <Sparkles size={20} className="shrink-0 text-cyan-700" aria-hidden="true" />
 
             <h2 className="text-xl font-semibold text-text-main">Not sure where to go?</h2>
           </div>
@@ -54,7 +54,11 @@ export default function HomePage() {
             recommendations.
           </p>
 
-          <Button fullWidth onClick={() => navigate("/ai")}>
+          <Button
+            fullWidth
+            className="bg-cyan-700! hover:bg-cyan-800!"
+            onClick={() => navigate("/ai")}
+          >
             <Sparkles size={20} className="shrink-0" />
 
             <span className="flex-1 text-left">Ask AI Assistant</span>
