@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { MapPin, Footprints, Navigation, Star, Camera } from "lucide-react";
+import { MapPin, Footprints, Navigation, Star } from "lucide-react";
 
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -240,7 +240,7 @@ export default function PlaceDetailsPage() {
                   <p className="text-sm text-muted">
                     {reviews.length > 0
                       ? `Based on ${reviews.length} reviews`
-                      : "Demo rating — no reviews yet"}
+                      : "No reviews yet"}
                   </p>
                 </div>
 

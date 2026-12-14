@@ -19,7 +19,7 @@ export function getPlaceRating(place: Place, reviews: Review[]): number {
   const placeReviews = getPlaceReviews(place.id, reviews);
 
   if (placeReviews.length === 0) {
-    return place.rating;
+    return 0;
   }
 
   const total = placeReviews.reduce((sum, review) => sum + review.rating, 0);

@@ -1,4 +1,4 @@
-import { Sparkles, ArrowRight, Compass } from "lucide-react";
+import { Sparkles, ArrowRight, Compass, CircleHelp } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
 
@@ -44,7 +44,7 @@ export default function HomePage() {
         {/* AI Assistant section */}
         <section className="border-b border-border bg-background px-5 py-5">
           <div className="mb-2 flex items-center gap-2">
-            <Sparkles size={20} className="shrink-0 text-cyan-700" aria-hidden="true" />
+            <CircleHelp size={20} className="shrink-0 text-cyan-700" aria-hidden="true" />
 
             <h2 className="text-xl font-semibold text-text-main">Not sure where to go?</h2>
           </div>

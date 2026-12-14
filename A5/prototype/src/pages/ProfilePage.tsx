@@ -109,7 +109,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      <div className="space-y-7 px-5 py-6">
+      <div className="space-y-4 px-5 py-6">
         {/* Dynamic statistics */}
         <section
           aria-label="Profile statistics"
@@ -147,7 +147,7 @@ export default function ProfilePage() {
         </section>
 
         {/* Profile menu */}
-        <section className="space-y-3">
+        <section className="space-y-4">
           <h3 className="font-semibold">My activity</h3>
 
           <div
@@ -164,7 +164,7 @@ export default function ProfilePage() {
                   onClick={() => navigate(menu.path)}
                   className="flex w-full
                   items-center gap-3
-                  py-4 text-left last:pb-0 hover:bg-background"
+                  py-4 text-left first:pt-0 last:pb-0 hover:bg-background"
                 >
                   <div
                     className={`flex size-10
@@ -198,7 +198,7 @@ export default function ProfilePage() {
         </section>
 
         {/* Prototype testing tools */}
-        <section className="space-y-3">
+        <section className="space-y-4">
           <h3 className="font-semibold">Reset</h3>
 
           <button

@@ -11,6 +11,8 @@ import { useEffect } from "react";
 import L from "leaflet";
 
 import type { Place } from "../types";
+import { useApp } from "../hooks/useApp";
+import { getPlaceRating } from "../services/placeService";
 
 import "leaflet/dist/leaflet.css";
 
@@ -56,6 +58,8 @@ export default function MapView({
   onPlaceSelect,
   height = "380px",
 }: MapViewProps) {
+  const { data } = useApp();
+
   return (
     <div
       className="relative z-0 overflow-hidden rounded-lg border border-border"
@@ -102,7 +106,7 @@ export default function MapView({
 
                 <p>{place.distance} km away</p>
 
-                <p>Rating: {place.rating}/5</p>
+                <p>Rating: {getPlaceRating(place, data.reviews).toFixed(1)}/5</p>
 
                 {onPlaceSelect && (
                   <button
