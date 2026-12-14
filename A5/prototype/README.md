@@ -210,6 +210,23 @@ Open the URL printed in the terminal (normally `http://localhost:4173/`). The pr
 
 When deploying to a static hosting service, use `dist/` as the output directory and configure SPA fallback to `index.html` for React Router routes.
 
+### Manual deployment to AWS Amplify Hosting
+
+City Guy is a static React application. Deploy only the production files in `dist/`; no EC2 instance, backend, database, AWS access keys in the application, or server environment variables are needed.
+
+1. Run `npm run lint` and `npm run build` from `A5/prototype` using Node.js 24.
+2. Create a ZIP containing the **contents** of `dist/`. The archive must contain `index.html` directly at its root, alongside `assets/` and `images/`, not inside a `dist/` folder. Do not include source documents, interview folders, `node_modules/`, or the whole repository.
+3. Sign in to the AWS console and open **Amplify Hosting > Create new app > Deploy without Git**. These instructions use the Amplify Hosting manual static-site workflow, not the new AWS Amplify source-code upload workflow.
+4. Enter `city-guy` as the app name and `production` as the branch name. Select **Drag and drop**, upload the ZIP, and choose **Save and deploy**.
+5. In the app's **Rewrites and redirects** settings, add the rule in [deployment/amplify-rewrites.json](deployment/amplify-rewrites.json) using the JSON text editor. It is a **200 rewrite**, not a 301 or 302 redirect. Keep it ahead of any default catch-all 404 rule. This serves `index.html` for client-side routes without rewriting JavaScript, CSS, or image requests.
+6. Open the public HTTPS URL shown by Amplify. Open `/profile`, `/profile/contributions`, `/profile/feedback`, and `/places/central-park` directly and refresh each page to check routing. Confirm that photos and maps load, and that a test review survives a refresh.
+
+Subsequent updates require a new production build and ZIP upload to the same Amplify app and branch. No GitHub connection or build commands in AWS are needed for this manual workflow.
+
+LocalStorage remains per browser and origin. Existing data on `localhost:5173` is not transferred to the deployed site, and contributions are not shared across visitors or devices. Hosting the app does not send reports to public authorities or turn simulated features into backend services. Review the asset rights recorded in `public/images/` before public distribution. Hosting may incur AWS charges; check your account's billing settings and budget before deployment.
+
+Official AWS guides: [Manual deployments](https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html), [SPA rewrite rules](https://docs.aws.amazon.com/amplify/hosting/userguide/redirect-rewrite-examples.html#redirects-for-single-page-web-apps-spa).
+
 ## 10. Project Structure
 
 ```text
