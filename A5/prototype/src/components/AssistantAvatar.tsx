@@ -8,10 +8,10 @@ export default function AssistantAvatar() {
     <span
       role="img"
       aria-label={failed ? "City Guy Assistant" : "City Guy Assistant, Doraemon avatar"}
-      className="inline-flex size-[50px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-soft text-primary"
+      className="inline-flex size-[calc(1lh_+_1.25rem_+_2px)] shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-soft text-sm leading-relaxed text-primary"
     >
       {failed ? (
-        <Smile size={26} aria-hidden="true" />
+        <Smile className="size-4/5" aria-hidden="true" />
       ) : (
         <img
           src="/images/assistant-doraemon-bold.png"

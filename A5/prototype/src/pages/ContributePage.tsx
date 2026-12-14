@@ -129,14 +129,6 @@ export default function ContributePage() {
         <section className="space-y-3">
           <h3 className="font-semibold">2. Choose contribution type</h3>
 
-          {selectedPlace ? (
-            <p className="text-sm text-primary">
-              Selected: {selectedPlace.name}
-            </p>
-          ) : (
-            <p className="text-sm text-muted">Select a place to continue.</p>
-          )}
-
           <button
             type="button"
             disabled={!selectedPlace}

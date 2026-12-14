@@ -27,27 +27,26 @@ export default function ChatBubble({ message }: ChatBubbleProps) {
     <article
       aria-label={isUser ? "Your message" : "Assistant message"}
       className={`
-        flex items-start gap-2
+        flex items-start gap-2 text-sm leading-relaxed
         ${isUser ? "flex-row-reverse" : ""}
       `}
     >
       {isUser ? (
-        <UserAvatar user={data.user} className="size-9" />
+        <UserAvatar user={data.user} className="size-[calc(1lh_+_1.25rem_+_2px)]" />
       ) : (
         <AssistantAvatar />
       )}
 
       <div
         className={`
-          min-w-0 space-y-3
-          ${isUser ? "max-w-[85%] items-end" : "max-w-[calc(100%_-_58px)]"}
+          min-w-0 max-w-[calc(100%_-_1lh_-_1.75rem_-_2px)] space-y-3
+          ${isUser ? "items-end" : ""}
         `}
       >
         <div
           className={`
             whitespace-pre-wrap break-words
             rounded-lg border px-3 py-2.5
-            text-sm leading-relaxed
             ${
               isUser
                 ? "border-transparent bg-primary-soft text-text-main"

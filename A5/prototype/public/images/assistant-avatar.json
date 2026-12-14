@@ -1,7 +1,7 @@
 {
   "asset": "assistant-doraemon-bold.png",
   "originalAsset": "assistant-doraemon.png",
-  "delivery": "286x348 transparent PNG, framed with CSS in a 50x50 circular chat avatar",
+  "delivery": "286x348 transparent PNG, framed with CSS in a circular chat avatar matching a one-line message bubble's height, including padding and borders",
   "origin": "AI-edited derivative of the third-party Doraemon character illustration downloaded from Wikimedia",
   "editTool": "Built-in OpenAI image generation tool",
   "editPrompt": "Use case: precise-object-edit. Edit target: the supplied Doraemon illustration. Change only the six black whisker lines on his cheeks: make each whisker about three times thicker, solid black with smooth clean edges, following exactly its existing position, angle, length, and curve. The whiskers must remain readable when this illustration is displayed as a 50-by-50-pixel chat avatar. Preserve the character's existing pose, silhouette, facial expression, eyes, red nose, mouth, blue and white coloring, collar, bell, hands, feet, and all other linework. Preserve the original portrait framing and transparent background. Do not redesign or redraw the rest of the character, add features, change proportions, or add text.",

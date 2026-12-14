@@ -11,17 +11,17 @@ export default function FeatureChip({
   selected = false,
   onClick,
 }: FeatureChipProps) {
+  const baseStyles =
+    "inline-flex max-w-full items-center gap-1 rounded border px-2 py-1 text-xs font-medium leading-4";
+  const selectedStyles = "border-primary bg-primary-soft text-primary";
   const styles = selected
-    ? "border-primary bg-primary-soft text-primary"
+    ? selectedStyles
     : "border-border bg-surface text-text-main hover:bg-background";
 
   if (!onClick) {
     return (
-      <span
-        className="inline-flex max-w-full rounded border border-border bg-background
-        px-2 py-1 text-xs text-muted"
-      >
-        {label}
+      <span className={`${baseStyles} ${selectedStyles}`}>
+        <span className="min-w-0 break-words">{label}</span>
       </span>
     );
   }
@@ -31,16 +31,15 @@ export default function FeatureChip({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`
-        inline-flex min-h-11 items-center gap-2
-        rounded-lg border px-3 py-2
-        text-sm font-medium transition-colors
-        ${styles}
-      `}
+      className={`${baseStyles} transition-colors ${styles}`}
     >
-      {selected ? <Check size={16} /> : <Plus size={16} />}
+      {selected ? (
+        <Check size={12} className="shrink-0" aria-hidden="true" />
+      ) : (
+        <Plus size={12} className="shrink-0" aria-hidden="true" />
+      )}
 
-      {label}
+      <span className="min-w-0 break-words">{label}</span>
     </button>
   );
 }
