@@ -139,7 +139,7 @@ export default function ContributePage() {
             }}
             className="flex w-full items-center
             gap-3 border-b
-            border-border py-4 text-left
+            border-border pb-4 text-left
             hover:bg-background disabled:cursor-not-allowed
             disabled:opacity-50"
           >

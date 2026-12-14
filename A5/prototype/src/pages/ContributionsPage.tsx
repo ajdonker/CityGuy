@@ -67,7 +67,7 @@ export default function ContributionsPage() {
     <MobileLayout>
       <Header title="My Contributions" showBack showProfile={false} />
 
-      <div className="space-y-5 p-5">
+      <div className="space-y-3 p-5">
         <section>
           <h2 className="text-xl font-semibold">Your contributions</h2>
 

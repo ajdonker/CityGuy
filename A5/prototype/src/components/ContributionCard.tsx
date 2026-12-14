@@ -27,7 +27,7 @@ export default function ContributionCard({
 
   return (
     <article
-      className="space-y-4 border-b border-border bg-surface py-5"
+      className="space-y-4 border-b border-border bg-surface pt-4 first:pt-0"
     >
       {/* Contribution type */}
       <div
@@ -119,7 +119,7 @@ export default function ContributionCard({
         }}
         className="flex min-h-12 w-full
         items-center gap-3 border-t border-border
-        pt-3 text-left
+        py-3 text-left
         disabled:opacity-50"
       >
         {place ? (

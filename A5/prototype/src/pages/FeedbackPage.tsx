@@ -30,7 +30,7 @@ export default function FeedbackPage() {
     <MobileLayout>
       <Header title="Feedback" showBack showProfile={false} />
 
-      <div className="space-y-5 p-5">
+      <div className="space-y-3 p-5">
         <section>
           <h2 className="text-xl font-semibold">Report updates</h2>
 
@@ -70,8 +70,7 @@ export default function FeedbackPage() {
               return (
                 <article
                   key={feedback.id}
-                  className="space-y-4 border-b
-                  border-border bg-surface py-5"
+                  className={`space-y-4 border-b border-border bg-surface pt-4 first:pt-0 ${place ? "" : "pb-4"}`}
                 >
                   <div
                     className="flex
@@ -139,7 +138,7 @@ export default function FeedbackPage() {
                       className="flex min-h-12
                       w-full items-center gap-2
                       border-t border-border
-                      pt-3 text-left text-primary"
+                      py-3 text-left text-primary"
                     >
                       <MapPin size={18} />
 

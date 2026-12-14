@@ -282,7 +282,7 @@ export default function PlaceDetailsPage() {
             {activeTab === "photos" && (
               <section className="space-y-6">
 
-                <div className="content-section">
+                <div className="space-y-6">
                   <h3 className="section-heading">
                     Place photos
                   </h3>

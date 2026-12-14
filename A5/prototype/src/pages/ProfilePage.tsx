@@ -164,7 +164,7 @@ export default function ProfilePage() {
                   onClick={() => navigate(menu.path)}
                   className="flex w-full
                   items-center gap-3
-                  py-4 text-left hover:bg-background"
+                  py-4 text-left last:pb-0 hover:bg-background"
                 >
                   <div
                     className={`flex size-10
