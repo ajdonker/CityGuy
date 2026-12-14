@@ -293,18 +293,6 @@ export default function PlaceDetailsPage() {
                     photos={photos}
                   />
                 </div>
-
-                <div className="section-divider">
-                  <Button
-                    fullWidth
-                    variant="outline"
-                    onClick={() => navigate(`/review/${place.id}`)}
-                  >
-                    <Camera size={20} />
-                    Share a photo
-                  </Button>
-                </div>
-
               </section>
             )}
 

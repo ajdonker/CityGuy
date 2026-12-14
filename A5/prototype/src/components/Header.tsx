@@ -38,7 +38,7 @@ export default function Header({
           aria-label="Go back"
           title="Go back"
           onClick={handleBack}
-          className="flex size-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-background"
+          className="-ml-2 flex size-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-background"
         >
           <ArrowLeft size={22} />
         </button>
