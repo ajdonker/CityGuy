@@ -1,4 +1,4 @@
-import { CheckCircle2, Star, Flag, House, List } from "lucide-react";
+import { CheckCircle2, Star, Flag } from "lucide-react";
 
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -136,8 +136,8 @@ export default function SuccessPage() {
           </p>
         </section>
 
-        <section className="space-y-3">
-          {isReview && place && (
+        {isReview && place && (
+          <section className="space-y-3">
             <Button
               fullWidth
               variant="outline"
@@ -150,24 +150,8 @@ export default function SuccessPage() {
               <Star size={18} />
               View place
             </Button>
-          )}
-
-          <Button
-            fullWidth
-            variant="outline"
-            onClick={() =>
-              navigate(
-                `/profile/contributions?filter=${
-                  isReview ? "posts" : "reports"
-                }`,
-                { replace: true },
-              )
-            }
-          >
-            <List size={18} />
-            My contributions
-          </Button>
-        </section>
+          </section>
+        )}
       </div>
     </MobileLayout>
   );
