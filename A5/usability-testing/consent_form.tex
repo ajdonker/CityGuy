@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=18mm]{geometry}
+\IfFileExists{microtype.sty}{
+    \usepackage{microtype}
+}{}
+\usepackage{tabularx,array,booktabs,amssymb,amsmath,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{214C73}
+\definecolor{teal}{HTML}{287568}
+\definecolor{muted}{HTML}{536271}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=*,nosep,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,nosep,topsep=3pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small\bfseries\color{navy} CityGuy}\fancyhead[R]{\small\color{muted} HCI / Assignment 5}
+\fancyfoot[L]{\small\color{muted} University of Bologna / AY 2026--2027}\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\dochead}[2]{\noindent{\color{teal}\small\bfseries CITYGUY / USABILITY EVALUATION}\par\vspace{2pt}{\LARGE\bfseries\color{navy} #1}\par{\small\color{muted} #2}\par\vspace{3pt}\hrule\vspace{5pt}}
+\newcommand{\checkb}{\(\square\)}
+\newcommand{\blank}[1]{\rule{#1}{0.4pt}}
+\newcommand{\writeline}{\par\vspace{5pt}\noindent\rule{\linewidth}{0.35pt}\par}
+\newcommand{\say}[1]{\begin{quote}\itshape #1\end{quote}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.13}
+\begin{document}
+\dochead{Informed consent form}{CityGuy usability evaluation}
+\textbf{Study team:} Pengyue Xu, Thanh Tung Nguyen, Blagoja Savevski
+
+\section*{Purpose and procedure}
+This evaluation assesses the usability of CityGuy, an academic prototype designed to help people discover public spaces and share local information. You will be asked to perform three tasks, describe your thoughts while interacting with the application and answer short questionnaires and debriefing questions. The session will take approximately 25--30 minutes. We are evaluating the application, not your personal abilities.
+
+CityGuy uses fictional or simulated place data, navigation and report processing. No report will be sent to a real authority. Please do not enter personal information or upload identifiable photographs into the prototype. There may be minor inconvenience or frustration while completing the tasks.
+\section*{Voluntary participation and use of information}
+Participation is voluntary. You may decline to answer a question or stop participating at any time without giving a reason and without negative consequences. We will collect task outcomes, timings, errors, observations, comments and questionnaire responses for the academic assignment. Results will be reported without your name; signed consent forms will be kept separately from evaluation records. Access is limited to the agreed course assessment and study team arrangements. Photography is optional, as indicated below.
+
+\textbf{Study contact:} blagoja.savevski@studio.unibo.it\\[5pt]
+\textbf{Data access, retention/deletion date and withdrawal arrangements:}\\
+The collected data will only be accessible to the project
+team and, where necessary, the course teaching staff.
+The data will be used exclusively for academic purposes
+related to the CityGuy project and will be securely stored
+until 15 February 2027, after which it will be deleted.
+
+Participants may withdraw their consent at any time
+during the evaluation without any negative consequences.
+They may also request the removal of their identifiable
+data before the deletion date by contacting the project
+team at the email address provided above.
+
+\section*{Consent to participate}
+By signing below, I confirm that:
+\begin{itemize}
+\item I have freely volunteered to participate in this evaluation.
+\item I have been informed in advance of the tasks and procedures.
+\item I have had an opportunity to ask questions and received satisfactory answers.
+\item I understand that I may withdraw my consent and stop participating at any time without negative consequences.
+\item I give my consent before participating in this study.
+\end{itemize}
+\section*{Optional photography (select one)}
+\checkb\ I agree to photographs being taken during the evaluation and included in the course assignment documentation.\\[2pt]
+\checkb\ I do not agree to photography. I understand this does not affect my participation.
+
+\vspace{3mm}
+\textbf{Participant name:} \blank{103mm}\\[8pt]
+\textbf{Signature:} \blank{76mm}\hfill\textbf{Date:} \blank{32mm}
+
+\end{document}

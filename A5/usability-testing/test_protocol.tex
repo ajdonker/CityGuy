@@ -1,0 +1,129 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=18mm]{geometry}
+\usepackage{tabularx,array,booktabs,amssymb,amsmath,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{214C73}
+\definecolor{teal}{HTML}{287568}
+\definecolor{muted}{HTML}{536271}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=*,nosep,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,nosep,topsep=3pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small\bfseries\color{navy} CityGuy}\fancyhead[R]{\small\color{muted} HCI / Assignment 5}
+\fancyfoot[L]{\small\color{muted} University of Bologna / AY 2026--2027}\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\dochead}[2]{\noindent{\color{teal}\small\bfseries CITYGUY / USABILITY EVALUATION}\par\vspace{2pt}{\LARGE\bfseries\color{navy} #1}\par{\small\color{muted} #2}\par\vspace{3pt}\hrule\vspace{5pt}}
+\newcommand{\checkb}{\(\square\)}
+\newcommand{\blank}[1]{\rule{#1}{0.4pt}}
+\newcommand{\writeline}{\par\vspace{5pt}\noindent\rule{\linewidth}{0.35pt}\par}
+\newcommand{\say}[1]{\begin{quote}\itshape #1\end{quote}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.13}
+\begin{document}
+\dochead{Test protocol}{Facilitator and observer copy / Proposed protocol for professor feedback}
+\textbf{Team:} Pengyue Xu, Thanh Tung Nguyen, Blagoja Savevski
+
+\section{Purpose and participants}
+Evaluate whether intended users can independently discover suitable public spaces, share useful local observations and report infrastructure problems while understanding the response. This is a formative, moderated usability test of the mobile-first high-fidelity prototype, not an experiment comparing alternative systems.
+
+\section{Roles and materials}
+\begin{tabularx}{\linewidth}{@{}p{33mm}Y@{}}\toprule
+Role & Responsibility / assignment \\ \midrule
+Facilitator & Neutral moderator: introduces test, reads scenarios, manages timing and debriefing. \blank{45mm} \\
+Observer & Records behavior, comments, errors and outcomes. \blank{45mm} \\
+Note-taker / technical support & Records metrics, prepares and resets prototype, takes permitted photographs. \blank{45mm} \\ \bottomrule
+\end{tabularx}
+
+\textbf{Materials:} 
+\begin{enumerate}
+\item same prototype version and mobile browser/device where practical;
+\item timer;
+\item consent form;
+\item questionnaire;
+\item observer sheet;
+\item scenario cards (or read aloud);
+\item camera for consented photos;
+\item preselected fictional test location and any non-identifying sample photo required by the prototype.
+\end{enumerate}
+      
+\section{Before each session}
+\begin{enumerate}
+\item Pilot the tasks with a colleague; confirm all features, matching place data, form requirements, feedback and time limits. Resolve technical issues before freezing the version.
+\item Select a fixed demo garden for Tasks 2--3: \blank{60mm}. A2 uses Riverside Garden; verify its current name and availability. Record acceptable matching place(s) for Task 1:\par\blank{90mm}.
+\item Reset the prototype, verify initial demo data, open Home and prepare materials. No participant should install development software. Use the same task order and starting screen; preserve contributions within the session.
+\end{enumerate}
+\newpage
+\dochead{Session script}{Estimated duration: 25--30 minutes / One participant at a time}
+\section{Introduction and consent (3 minutes)}
+\say{Thank you for taking part. We are evaluating CityGuy, a prototype that helps people discover public spaces and contribute local information. We are testing the application, not you. Any difficulties are useful feedback. The session takes about 25--30 minutes. Please read the consent form and ask any questions before signing. Participation is voluntary and you can stop at any time. The places, navigation and authority responses are simulated.}
+Obtain signed consent before collecting data. Confirm photography permission separately. Do not photograph someone who declines. Give the background questions before showing task scenarios.
+\section{Think-Aloud instructions (2 minutes)}
+\say{While using the application, please tell us what you are looking for, what you expect to happen, what you are doing and what seems unclear. Use it as you normally would. I will not tell you which buttons to press. Tell me when you think you have finished or want to stop.}
+Use Think-Aloud throughout all three tasks. If the participant becomes silent, ask neutrally, ``What are you thinking about?'' If asked for help, ask, ``What would you normally do?'' Do not confirm correct choices, demonstrate features or give hints during scored attempts.
+\section{Task scenarios (up to 5 minutes per task, plus SEQ)}
+Read or present one scenario at a time. Start timing at the first interaction after reading; stop at declared completion, abandonment or the five-minute limit. Verify the outcome without revealing answers. Ask SEQ immediately after every attempt. Return to Home before the next task without deleting contributions. Insert the verified garden name in Tasks 2--3 for all participants, irrespective of Task 1 outcome.
+
+\subsection{Task 1 -- Simple: Find a suitable nearby place}
+\say{Imagine you have finished studying or working and want to relax outside with a book. You would like a nearby quiet garden with a bench, shade and drinking water. Use CityGuy to find a place that meets these needs. Tell us which place you would choose and why.}
+\subsection{Task 2 -- Moderate: Share useful information about a place}
+\say{Imagine you visited Riverside Garden. It was quieter than expected, with shaded benches and drinking water. You would like other visitors to benefit from your experience. Use CityGuy to share these observations about the garden and make sure they have been published.}
+\subsection{Task 3 -- Complex: Report damaged infrastructure and follow the response}
+\say{During a visit to Riverside Garden, you notice a damaged bench that is unsafe to sit on. Use CityGuy to communicate the problem, including where it is and what is wrong. Then find out whether your report has been registered and what its current status is.}
+\newpage
+\dochead{Success criteria and metrics}{Observer-only scoring guide / Do not show to participants}
+\section{Task outcomes}
+\begin{tabularx}{\linewidth}{@{}p{15mm}YYY@{}}\toprule
+Task & Complete (1) & Partial (0.5) & Failure (0) \\ \midrule
+T1 & Opens details of a nearby garden matching quietness, seating, shade and water; identifies the match using app information. & Identifies a plausible garden but one or more requested attributes are missing or unverified. & No plausible nearby garden identified, gives up or cannot make meaningful progress. \\
+T2 & Publishes observations about quietness, shaded benches and drinking water for the correct garden; recognizes confirmation or verifies saved contribution. & Publishes at the correct garden but omits an observation or cannot verify publication. & No valid review published, or published at the wrong place. \\
+T3 & Submits report for correct garden identifying damaged bench and a usable description; finds own report and correctly identifies displayed status. & Valid report submitted at correct location, but confirmation/status is not found or understood. & No valid report, wrong location or missing essential problem description. \\ \bottomrule
+\end{tabularx}
+\section{Metrics and recording rules}
+\begin{itemize}
+\item \textbf{Task success:} 1, 0.5 or 0 as above; record the reason. Count partial success separately from full independent completion.
+\item \textbf{Time on task:} seconds to completion, abandonment or time limit. Mark timeouts. Think-Aloud may influence times; interpret descriptively.
+\item \textbf{Critical errors:} unrecovered deviations that prevent meeting the full task goal e.g., incorrect report location. \textbf{Non-critical errors:} recovered mistakes causing unnecessary effort (e.g., selecting and an incorrect location and then selecting a correct one). Count distinct error events; do not count normal exploration.
+\item \textbf{Error-free completion:} full success with zero critical and non-critical errors.
+\item \textbf{SEQ:} one 7-point ease rating immediately after each task, even if unsuccessful. \textbf{SUS:} ten original 5-point items after all tasks, before debriefing.
+\end{itemize}
+If a participant stops, score the attempted task using the achieved outcome. Record unattempted tasks as not attempted, not failures. Record infrastructure failures separately; if an external interruption invalidates an attempt, mark it invalid and explain any retest. Product bugs encountered in normal use remain usability findings. Do not give task-specific assistance until the scored attempt ends; document any assistance separately.
+\section{Post-test and debrief (5--8 minutes)}
+Ask participants to complete SUS privately, without discussing answers or showing calculated scores. Then ask:
+\begin{enumerate}
+\item Which part of CityGuy was easiest to use, and why?
+\item Which part was most difficult or confusing, and why?
+\item Was there any functionality or information you expected but could not find?
+\item If you could change one thing, what would it be?
+\end{enumerate}
+Ask neutral follow-ups about observed behavior. Thank the participant and collect materials. Save consented evidence before resetting the application.
+\newpage
+\dochead{Analysis plan}{After all evaluation sessions}
+\section{Quantitative analysis}
+For each task, use the number of valid attempted tasks as the denominator $n$; report raw counts as well as percentages. Report the distribution of complete, partial and failed outcomes, plus any unattempted or invalid tasks.
+\begin{align*}
+\text{Full completion rate} &= 100\,\frac{\#\text{ complete}}{n} \\
+\text{Weighted success} &= 100\,\frac{\#\text{ complete}+0.5\,\#\text{ partial}}{n} \\
+\text{Error-free rate} &= 100\,\frac{\#\text{ full completions with zero errors}}{n}
+\end{align*}
+The partial-success weight is a study-specific convention, not a standard instrument. Report mean or median time for full completions, and unsuccessful-attempt times separately. Report critical and non-critical error totals per task. Average SEQ per task over available valid responses (state the number). Calculate SUS separately for each complete questionnaire, then average the resulting scores. For responses $x_i$ from 1 to 5:
+\[
+\mathrm{SUS}=2.5\left(\sum_{i\,\text{odd}}(x_i-1)+\sum_{i\,\text{even}}(5-x_i)\right).
+\]
+SUS ranges from 0 to 100 and is not a percentage; 68 is the reference average in the lecture. Do not silently impute missing SUS answers; report the number of complete questionnaires. With four or five participants, findings are descriptive, not representative population estimates.
+\section{Qualitative analysis and improvements}
+Combine observer notes, task errors, SEQ/SUS ratings and debriefing feedback. Group related observations into recurring usability problems and count the number of distinct participants affected. Prioritize issues that block task completion or cause repeated confusion. For each proposed change, explain the observed evidence, its impact and why the design change would address it. Do not invent results or changes unsupported by the sessions.
+
+\begin{tabularx}{\linewidth}{@{}YYYY@{}}\toprule
+Observed issue / evidence & Participants affected & Proposed change & Priority / rationale \\ \midrule
+\rule{0pt}{16mm} & & & \\ \midrule
+\rule{0pt}{16mm} & & & \\ \bottomrule
+\end{tabularx}
+\end{document}

@@ -1,0 +1,244 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=18mm]{geometry}
+\usepackage{tabularx,array,booktabs,amssymb,amsmath,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{214C73}
+\definecolor{teal}{HTML}{287568}
+\definecolor{muted}{HTML}{536271}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=*,nosep,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,nosep,topsep=3pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small\bfseries\color{navy} CityGuy}\fancyhead[R]{\small\color{muted} HCI / Assignment 5}
+\fancyfoot[L]{\small\color{muted} University of Bologna / AY 2026--2027}\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\dochead}[2]{\noindent{\color{teal}\small\bfseries CITYGUY / USABILITY EVALUATION}\par\vspace{2pt}{\LARGE\bfseries\color{navy} #1}\par{\small\color{muted} #2}\par\vspace{3pt}\hrule\vspace{5pt}}
+\newcommand{\checkb}{\(\square\)}
+\newcommand{\blank}[1]{\rule{#1}{0.4pt}}
+\newcommand{\writeline}{\par\vspace{5pt}\noindent\rule{\linewidth}{0.35pt}\par}
+\newcommand{\say}[1]{\begin{quote}\itshape #1\end{quote}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.13}
+\begin{document}
+\dochead{Observation sheet}{Observer copy / Complete one per participant; no participant name}
+\textbf{Evaluation no.:} \blank{18mm}\hfill\textbf{Date:} \blank{29mm}\hfill\textbf{Observer:} \blank{36mm}
+
+\textbf{Prototype version / device / browser:} \blank{93mm}
+
+Consent verified: \checkb\ Yes \quad Photography consent: \checkb\ Yes \checkb\ No \quad Initial state verified: \checkb
+\section{Task performance}
+\small Complete = 1; partial = 0.5; failure = 0. Record NA for not attempted; INV for invalid attempt, with reason. Time in seconds; mark timeout/abandonment. Error-free = full independent completion with zero errors. SEQ: 1--7.\normalsize\par\noindent
+\begin{tabularx}{\linewidth}{@{}p{50mm}YYY@{}}\toprule
+Metric & T1: Find place & T2: Share info & T3: Report problem \\ \midrule
+Outcome / score & & & \\ [4pt]\midrule
+Time (seconds) & & & \\ [4pt]\midrule
+Critical errors (count) & & & \\ [4pt]\midrule
+Non-critical errors (count) & & & \\ [4pt]\midrule
+Error-free (Y/N) & & & \\ [4pt]\midrule
+SEQ (1--7) & & & \\ [4pt]\midrule
+Timeout / abandonment / assistance & & & \\ [6pt]\bottomrule
+\end{tabularx}
+\section{Task observations}
+Record concrete actions, quotes, errors, recovery paths, actual outcome and reason for partial or failed attempts. 
+\subsection{T1 -- Find a suitable nearby place}
+Place chosen: \blank{65mm} \quad Match verified: \checkb\ Yes \checkb\ No
+
+\checkb\ Quiet \quad \checkb\ Bench \quad \checkb\ Shade \quad \checkb\ Drinking water
+\writeline\writeline\writeline
+\subsection{T2 -- Share useful information}
+\checkb\ Correct garden \quad \checkb\ Quietness \quad \checkb\ Shade/seating \quad \checkb\ Water\\
+\checkb\ Published \quad \checkb\ Recognized confirmation / verified saved review
+\writeline\writeline\writeline
+\subsection{T3 -- Report damaged infrastructure and follow the response}
+\checkb\ Correct garden \quad \checkb\ Damaged bench \quad \checkb\ Usable description\\
+\checkb\ Submitted \quad \checkb\ Found own report \quad \checkb\ Correctly identified status
+\writeline\writeline\writeline
+\newpage
+\dochead{Post-test observations}{Same evaluation no.: \blank{18mm}}
+\section{SUS scoring}
+Transfer the original ratings from the questionnaire after completion. For odd questions, adjusted score = response minus 1. For even questions, adjusted score = 5 minus response. Sum the adjusted scores and multiply by 2.5. If any response is missing, mark incomplete rather than scoring silently.
+
+\begin{tabularx}{\linewidth}{@{}p{31mm}*{10}{>{\centering\arraybackslash}X}@{}}\toprule
+Question & 1&2&3&4&5&6&7&8&9&10\\\midrule
+Original (1--5) & & & & & & & & & & \\[5pt]\midrule
+Adjusted (0--4) & & & & & & & & & & \\[5pt]\bottomrule
+\end{tabularx}
+
+\textbf{Adjusted sum:} \blank{19mm} / 40 \qquad \textbf{SUS score:} \blank{19mm} / 100 \quad \checkb\ Incomplete
+\section{Debriefing notes}
+\subsection{1. Which part was easiest, and why?}
+\writeline\writeline
+\subsection{2. Which part was most difficult or confusing, and why?}
+\writeline\writeline
+\subsection{3. Was any expected functionality or information missing?}
+\writeline\writeline
+\subsection{4. If you could change one thing, what would it be?}
+\writeline\writeline
+\section{Other observations and evidence}
+Technical issues, assistance, deviations, notable quotations, consented photo references:
+\writeline\writeline\writeline
+\textbf{After session:} \checkb\ Questionnaire saved \quad \checkb\ Notes saved \quad \checkb\ Permitted photos saved (or N/A) \\ \checkb\ Prototype reset
+
+\newpage
+\dochead{Overall quantitative analysis}
+{Complete once after all participant evaluations}
+
+\textbf{Total participants:} \blank{15mm}
+\qquad
+\textbf{Completed evaluations:} \blank{15mm}
+
+\section{Task completion}
+
+\begin{tabularx}{\linewidth}{@{}p{65mm}YYY@{}}
+\toprule
+Metric & T1 & T2 & T3 \\
+\midrule
+Complete outcomes ($C$) & & & \\[6pt]\midrule
+Partial outcomes ($P$) & & & \\[6pt]\midrule
+Failed outcomes ($F$) & & & \\[6pt]\midrule
+Unattempted tasks & & & \\[6pt]\midrule
+Invalid attempts & & & \\[6pt]\midrule
+Valid attempts ($n=C+P+F$) & & & \\[6pt]\midrule
+Error-free full completions ($E$) & & & \\[6pt]\bottomrule
+\end{tabularx}
+
+\subsection{Calculation formulas}
+
+\begin{align*}
+\text{Full completion rate} &=
+100\frac{C}{n} \\[3pt]
+\text{Weighted success rate} &=
+100\frac{C+0.5P}{n} \\[3pt]
+\text{Error-free rate} &=
+100\frac{E}{n}
+\end{align*}
+
+The partial-success weight of 0.5 is a study-specific
+scoring convention.
+
+\begin{tabularx}{\linewidth}{@{}p{65mm}YYY@{}}
+\toprule
+Calculated metric & T1 & T2 & T3 \\
+\midrule
+Full completion rate (\%) & & & \\[8pt]\midrule
+Weighted success rate (\%) & & & \\[8pt]\midrule
+Error-free rate (\%) & & & \\[8pt]\bottomrule
+\end{tabularx}
+
+\section{Time on task}
+
+Calculate completion times separately for fully completed
+tasks and unsuccessful attempts (partial or failed).
+
+\[
+\text{Mean time} =
+\frac{\text{Total time in seconds}}
+{\text{Number of relevant attempts}}
+\]
+
+\begin{tabularx}{\linewidth}{@{}p{65mm}YYY@{}}
+\toprule
+Metric & T1 & T2 & T3 \\
+\midrule
+Total time -- full completions (s) & & & \\[6pt]\midrule
+Number of full completions & & & \\[6pt]\midrule
+Mean full completion time (s) & & & \\[6pt]\midrule
+Total unsuccessful attempt time (s) & & & \\[6pt]\midrule
+Number of unsuccessful attempts & & & \\[6pt]\midrule
+Mean unsuccessful attempt time (s) & & & \\[6pt]\bottomrule
+\end{tabularx}
+
+\section{Error analysis}
+
+\begin{tabularx}{\linewidth}{@{}p{65mm}YYY@{}}
+\toprule
+Metric & T1 & T2 & T3 \\
+\midrule
+Total critical errors & & & \\[6pt]\midrule
+Total non-critical errors & & & \\[6pt]\midrule
+Total errors & & & \\[6pt]\bottomrule
+\end{tabularx}
+
+\small
+Exclude invalid and unattempted tasks from task performance
+calculations. If a denominator is zero, record N/A.
+\normalsize
+
+\newpage
+\dochead{Qualitative analysis and improvements}
+{Complete after reviewing all evaluation notes}
+
+\section{Identified usability problems}
+
+Review the observations, participant comments, task errors,
+questionnaire results and debriefing responses.
+
+Record recurring problems and count the number of distinct
+participants affected by each problem.
+
+\begin{tabularx}{\linewidth}{@{}p{12mm}Yp{24mm}Y@{}}
+\toprule
+Task & Observed problem & Participants affected & Impact \\
+\midrule
+\rule{0pt}{19mm} & & & \\ \midrule
+\rule{0pt}{19mm} & & & \\ \midrule
+\rule{0pt}{19mm} & & & \\ \midrule
+\rule{0pt}{19mm} & & & \\ \midrule
+\rule{0pt}{19mm} & & & \\ \bottomrule
+\end{tabularx}
+
+\section{Positive findings}
+
+Which functionalities or design decisions worked well?
+
+\writeline\writeline\writeline
+
+\section{Potential design improvements}
+
+For each identified problem, propose a corresponding
+design improvement and explain why it would address
+the observed difficulty.
+
+\begin{tabularx}{\linewidth}{@{}YYYp{19mm}@{}}
+\toprule
+Observed issue & Proposed change & Justification & Priority \\
+\midrule
+\rule{0pt}{22mm} & & & \\ \midrule
+\rule{0pt}{22mm} & & & \\ \midrule
+\rule{0pt}{22mm} & & & \\ \midrule
+\rule{0pt}{22mm} & & & \\ \midrule
+\rule{0pt}{22mm} & & & \\ \bottomrule
+\end{tabularx}
+
+\subsection{Priority classification}
+
+\textbf{High:} Prevents task completion or causes major errors.
+
+\textbf{Medium:} Causes confusion, delays or repeated
+non-critical errors.
+
+\textbf{Low:} Minor inconvenience or an opportunity
+to improve the user experience.
+
+\section{Overall conclusions}
+
+Main strengths and weaknesses identified during the study:
+
+\writeline\writeline\writeline
+
+\small
+All findings and proposed changes must be supported by
+actual evaluation evidence. Given the small sample size,
+the results are descriptive rather than representative
+of the entire target population.
+\normalsize
+
+\end{document}
