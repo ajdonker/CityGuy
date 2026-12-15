@@ -26,7 +26,7 @@ export default function HomePage() {
 
       <div>
         {/* Place discovery section */}
-        <section className="border-b border-border bg-background px-5 py-6">
+        <section className="border-b border-border bg-background px-5 pt-6 pb-5">
           <div className="mb-2 flex items-center gap-2">
             <Compass size={20} className="shrink-0 text-primary" aria-hidden="true" />
 
